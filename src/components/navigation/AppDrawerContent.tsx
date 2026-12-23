@@ -14,6 +14,7 @@ import {
 import { brand, semantic, text as textColors } from '@/constants/theme/colors';
 import { componentRadii } from '@/constants/theme/radii';
 import { layout, spacing } from '@/constants/theme/spacing';
+import { useAlertsState } from '@/features/alerts/state';
 import { mockSession } from '@/features/auth';
 
 import { navigateTo, toRoutePath } from './navigation';
@@ -27,6 +28,7 @@ import { navigateTo, toRoutePath } from './navigation';
 export function AppDrawerContent({ navigation }: DrawerContentComponentProps) {
   const pathname = usePathname();
   const { permissions } = mockSession;
+  const { unreadCount } = useAlertsState();
 
   const mainItems = DRAWER_MAIN_DESTINATIONS.filter((item) =>
     permissions.includes(item.permission),
@@ -42,6 +44,7 @@ export function AppDrawerContent({ navigation }: DrawerContentComponentProps) {
         key={item.href}
         item={item}
         isActive={isActive}
+        badgeCount={item.href === '/alerts' ? unreadCount : 0}
         onPress={() => {
           navigateTo(item.href);
           navigation.closeDrawer();
@@ -132,10 +135,11 @@ export function AppDrawerContent({ navigation }: DrawerContentComponentProps) {
 interface DrawerItemProps {
   readonly item: DrawerDestination;
   readonly isActive: boolean;
+  readonly badgeCount?: number;
   readonly onPress: () => void;
 }
 
-function DrawerItem({ item, isActive, onPress }: DrawerItemProps) {
+function DrawerItem({ item, isActive, badgeCount = 0, onPress }: DrawerItemProps) {
   return (
     <Pressable
       accessibilityRole="button"
@@ -161,6 +165,13 @@ function DrawerItem({ item, isActive, onPress }: DrawerItemProps) {
       >
         {item.label}
       </AppText>
+      {badgeCount > 0 ? (
+        <View style={styles.badge} testID="drawer-alerts-unread-badge">
+          <AppText variant="overline" color={brand.navySurface}>
+            {badgeCount > 99 ? '99+' : String(badgeCount)}
+          </AppText>
+        </View>
+      ) : null}
       {item.hasSubmenu ? (
         <Icon name="chevron-down" size={16} color={textColors.onDarkMuted} />
       ) : null}
@@ -228,6 +239,15 @@ const styles = StyleSheet.create({
   },
   itemLabel: {
     flex: 1,
+  },
+  badge: {
+    minWidth: 24,
+    paddingHorizontal: spacing.xs,
+    paddingVertical: 2,
+    borderRadius: componentRadii.badge,
+    backgroundColor: brand.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   divider: {
     marginHorizontal: spacing.lg,

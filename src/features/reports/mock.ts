@@ -1,7 +1,8 @@
-import { PERIOD_OPTIONS, periodLabel } from '@/features/dashboard';
-import { MOCK_LICENCES } from '@/features/licences';
-import { CHRONOLOGICAL_PERIODS } from '@/features/revenue';
+import { periodLabel } from '@/features/dashboard/format';
+import { PERIOD_OPTIONS } from '@/features/dashboard/mock';
+import { MOCK_LICENCES } from '@/features/licences/mock';
 import type { RevenuePeriod } from '@/features/revenue';
+import { CHRONOLOGICAL_PERIODS } from '@/features/revenue/mock';
 import type { Tone } from '@/types/ui';
 
 import type {

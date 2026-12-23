@@ -37,6 +37,7 @@ export default function AppDrawerLayout() {
         options={{ drawerItemStyle: { display: 'none' } }}
       />
       <Drawer.Screen name="report/[reference]" options={{ drawerItemStyle: { display: 'none' } }} />
+      <Drawer.Screen name="alerts/[id]" options={{ drawerItemStyle: { display: 'none' } }} />
       <Drawer.Screen name="documents" />
       <Drawer.Screen name="data-export" />
       <Drawer.Screen name="bookmarks" />

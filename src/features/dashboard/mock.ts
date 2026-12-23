@@ -433,7 +433,7 @@ function buildAlerts(scope: DashboardScope): DashboardSnapshot['alerts'] {
       dateLabel: 'Today',
       severity: 'warning',
       tone: 'warning',
-      href: '/(app)/(tabs)/licences',
+      href: '/alerts',
     },
     {
       id: 'alert-2',
@@ -442,7 +442,7 @@ function buildAlerts(scope: DashboardScope): DashboardSnapshot['alerts'] {
       dateLabel: 'This week',
       severity: 'critical',
       tone: 'danger',
-      href: '/(app)/(tabs)/reports',
+      href: '/alerts',
     },
     {
       id: 'alert-3',
@@ -451,7 +451,7 @@ function buildAlerts(scope: DashboardScope): DashboardSnapshot['alerts'] {
       dateLabel: 'This period',
       severity: 'info',
       tone: 'info',
-      href: '/(app)/(tabs)/revenue',
+      href: '/alerts',
     },
   ];
 }

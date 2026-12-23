@@ -67,10 +67,10 @@ describe('executive dashboard', () => {
     expect(app.getPathname()).toBe('/licences');
   });
 
-  it('navigates to the related module when an alert is selected', async () => {
+  it('navigates to Alerts & Notifications when a recent alert is selected', async () => {
     const app = await renderDashboard();
     await fireEvent.press(screen.getByTestId('dashboard-alert-alert-2'));
-    expect(app.getPathname()).toBe('/reports');
+    expect(app.getPathname()).toBe('/alerts');
   });
 
   it('navigates to alerts from the header and alerts View all', async () => {

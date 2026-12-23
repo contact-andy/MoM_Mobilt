@@ -1,4 +1,4 @@
-import { PERIOD_OPTIONS } from '@/features/dashboard';
+import { PERIOD_OPTIONS } from '@/features/dashboard/mock';
 import type { Tone } from '@/types/ui';
 
 import type {

@@ -1,4 +1,4 @@
-export { formatPercent } from '@/features/dashboard';
+export { formatPercent } from '@/features/dashboard/format';
 
 /** Formats a compliance percentage, e.g. "60.0%". */
 export function formatRate(rate: number): string {

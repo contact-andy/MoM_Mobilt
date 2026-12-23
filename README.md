@@ -22,7 +22,8 @@ approval remain web-only workflows and are out of scope here.
 | 4 | Licence monitoring (illustrative mock data) | ✅ Complete |
 | 5 | Revenue monitoring (illustrative mock data) | ✅ Complete |
 | 6 | Reports & compliance monitoring (illustrative mock data) | ✅ Complete |
-| 7+ | Alerts, map, analytics | ⬜ Not started |
+| 7 | Alerts & notifications (illustrative mock data) | ✅ Complete |
+| 8+ | Map, analytics | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
 
@@ -81,6 +82,15 @@ It shows status totals (Due, Submitted, In Review, Approved, Rejected, Overdue),
 compliance rate, overdue summary, regional and reporting-period comparisons, and a searchable,
 filterable report list with detail views at `/report/[reference]`. No submission, approval or
 document workflows are included.
+
+## Alerts & notifications
+
+The Alerts & Notifications screen (`src/features/alerts/`) consolidates illustrative alerts
+derived from the existing licence, report and revenue fixtures (`src/features/alerts/mock.ts`).
+It groups alerts by category and priority, supports search and category/priority/read/date
+filters, and links each alert to its related module or detail screen at `/alerts/[id]`.
+Read state is local to the session (mark as read/unread, mark all as read) and drives the
+unread badge on the drawer entry. No push, SMS, email or backend notification delivery exists.
 
 ## Application shell
 

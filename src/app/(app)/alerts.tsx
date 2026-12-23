@@ -1,14 +1,9 @@
-import { ModulePlaceholder } from '@/components/navigation/ModulePlaceholder';
+import { useRouter } from 'expo-router';
 
-/** Alerts & Notifications — placeholder screen. Implemented in Phase 7. */
-export default function AlertsScreen() {
-  return (
-    <ModulePlaceholder
-      title="Alerts & Notifications"
-      description="Prioritised licence expiry, overdue report, payment and compliance alerts."
-      icon="notifications-outline"
-      phase="Phase 7"
-      variant="menu"
-    />
-  );
+import { AlertsScreen } from '@/features/alerts/components/AlertsScreen';
+
+/** Alerts & Notifications (Phase 7). */
+export default function AlertsRoute() {
+  const router = useRouter();
+  return <AlertsScreen onSelectAlert={(id) => router.navigate(`/alerts/${id}`)} />;
 }

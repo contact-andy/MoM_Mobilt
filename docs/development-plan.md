@@ -1,6 +1,6 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0–6 complete** (2026-12-23). Next phase: Phase 7 — Alerts & Notifications.
+> **Status: Phase 0–7 complete** (2026-12-23). Next phase: Phase 8.
 
 ## Phase 0 — Environment and Repository
 
@@ -225,6 +225,13 @@ Implement the primary executive monitoring screen.
 ---
 
 ## Phase 7 — Alerts
+
+> **Status: ✅ Complete.** Implemented as a consolidated alerts centre with typed illustrative
+> fixtures (`src/features/alerts/`) derived from the existing licence, report and revenue mock
+> data. Categories: Licence expiry, Overdue reports, Compliance issues, Revenue/payment issues
+> and General system announcements; priorities Critical, High, Medium and Low. Read state is
+> local to the session and feeds the drawer unread badge. No push, SMS, email or backend
+> notification delivery is modelled.
 
 ### Tasks
 

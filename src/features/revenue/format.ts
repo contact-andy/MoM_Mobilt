@@ -1,4 +1,5 @@
-import { formatDeltaPercent, formatEtb, formatPercent, PERIOD_OPTIONS } from '@/features/dashboard';
+import { formatDeltaPercent, formatEtb, formatPercent } from '@/features/dashboard/format';
+import { PERIOD_OPTIONS } from '@/features/dashboard/mock';
 
 import type { RevenuePeriod } from './types';
 
