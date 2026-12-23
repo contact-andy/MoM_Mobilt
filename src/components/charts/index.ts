@@ -1,8 +1,11 @@
-/**
- * Public surface of `src/components/charts`.
- *
- * Chart wrappers (line, bar, donut) so a specific charting library never leaks into screens.
- *
- * Populated in Phase 1/3 — charting library decision is tracked as open question Q3.
- */
-export {};
+export { ChartCard } from './ChartCard';
+export type { ChartCardProps } from './ChartCard';
+
+export { ChartLegend } from './ChartLegend';
+export type { ChartLegendProps } from './ChartLegend';
+
+export { ChartLegendItem } from './ChartLegendItem';
+export type { ChartLegendItemProps, ChartLegendShape } from './ChartLegendItem';
+
+export { ChartOverlay } from './ChartOverlay';
+export type { ChartOverlayProps, ChartOverlayState } from './ChartOverlay';

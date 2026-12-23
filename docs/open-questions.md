@@ -195,3 +195,36 @@ already correctly omits sign-up.
 an empty state until requirements are written. Do not invent audit-log behaviour.
 
 **Needed before:** Phase 2 (entry), Phase 11+ (behaviour).
+
+---
+
+# Phase 1 decisions (recorded 2026-12-23)
+
+The following were raised as open questions during the Phase 1 design-system plan
+(`plans/02-phase-1-design-system.md` §12). They were resolved while implementing Phase 1.
+
+| ID | Question | Decision |
+| --- | --- | --- |
+| **Q13** | Brand gold `#C59620` fails WCAG AA as text on white (2.71 : 1) and as white text on gold (2.71 : 1) | **Approved (D1).** `#C59620` remains the brand fill. `brand.goldInk #8A6410` is used for gold text, links and white-on-gold interactive surfaces (5.37 : 1). Icon glyphs on `brand.goldSoft` use `brand.goldDeep #A05809` (4.93 : 1). Locked by `src/components/ui/__tests__/contrast-pairs.test.ts`. |
+| **Q14** | Typeface (mockup renders a geometric sans; §4 specifies a system sans-serif) | **System font** (D2). `typography.fontFamily` is tokenised so a custom face can replace it without touching components. |
+| **Q15** | Icon set | **`@expo/vector-icons` (Ionicons)** (D3). `@expo/vector-icons@^15.0.2` is the SDK-aligned version. All icons go through the `Icon` wrapper. |
+| **Q16** | Status tone taxonomy | **Six tones** (D4): `success`, `warning`, `danger`, `info`, `neutral`, `gold`. Each exposes `base`, `soft`, `text` and `glyph` roles. Mapping of individual licence/report statuses to tones is a Phase 3–7 concern. |
+| **Q17** | Chart library | **Deferred to Phase 3** (D5 / Q3). Phase 1 ships chart containers only (`ChartCard`, `ChartLegend`, `ChartLegendItem`, `ChartOverlay`), which accept an arbitrary plot as children. Leading candidate is `react-native-svg` (SDK-aligned 15.16.0) with in-house wrappers. |
+| **Q18** | Interaction feedback | **Reduced opacity (0.6) on press**, no scale animation (D6). |
+| **Q19** | Dynamic text scaling | **Capped at 1.3×** by `AppText` via `maxFontSizeMultiplier` (D7). |
+| **Q20** | Dark mode | **Out of scope for v1; light only** (D8). Tokens are structured by role so a dark theme can be added later. |
+| **Q21** | Small-screen density | `MetricCard` ships a `compact` size; the grid breakpoint (360 pt) is a Phase 3 concern (D9). |
+| **Q22** | Minimum supported OS | Not decided. Assumed iOS 15+ / Android 8+ (Expo SDK 58 defaults) — **still open**. |
+| **Q23** | Input field style | Both `underline` (approved mockup default) and `boxed` variants ship; login uses `underline` (D11). |
+| **Q24** | Brand gradient stops | **Darkened** from the measured `#966D15 → #B48118` to `#7C5A15 → #8A6410` (D12). The lighter measured stop gives white text only 3.45 : 1. The approved mockup's stops do **not** meet AA and are **not** used. |
+| **Q25** | Showcase route in the navigation doc | Development-only route `/design-system`, annotated in `docs/navigation.md` and removed before release (D13). |
+
+## Additional items raised during implementation
+
+| ID | Question | Decision |
+| --- | --- | --- |
+| **Q26** | `text.secondary` — the documented `#64748B` reaches only 4.47 : 1 on the documented background `#F6F8FA` | Darkened to `#5E6E86`, which reaches 5.18 : 1 on white and 4.87 : 1 on the page background. `text.tertiary` (`#94A3B8`, 2.56 : 1) is restricted to decorative and disabled text only. |
+| **Q27** | Chart series colour — the mockup's gold line measures 2.71 : 1 against white, below the 3 : 1 non-text threshold | `chart.series` now starts with `brand.goldDeep` (5.39 : 1). Every series is additionally distinguished by a legend label and marker shape. |
+| **Q28** | Input underline — the mockup's hairline is too faint to count as a control boundary (WCAG 1.4.11) | `border.strong #7A8899` (3.61 : 1) is used for the input boundary. `border.default` remains decorative only. |
+| **Q29** | Icon set for gold tiles | `brand.goldDeep #A05809` for glyphs on `brand.goldSoft`, matching the approved mockup exactly. `brand.goldInk` is used where the glyph carries text-level meaning. |
+| **Q30** | Showcase exclusion from production builds | The gallery is `require`d only inside the `__DEV__` branch of `src/app/design-system.tsx`, so Metro excludes it from production bundles. Verified against iOS and web production exports. |

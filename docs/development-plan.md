@@ -1,6 +1,6 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0 complete** (2026-12-23). Next phase: Phase 1 — Documentation and Design System.
+> **Status: Phase 0 and Phase 1 complete** (2026-12-23). Next phase: Phase 2 — Application Shell.
 
 ## Phase 0 — Environment and Repository
 
@@ -36,6 +36,12 @@ Establish a reproducible development environment.
 ---
 
 ## Phase 1 — Documentation and Design System
+
+> **Status: ✅ Complete.** Executed via `plans/02-phase-1-design-system.md`.
+> Tokens, typography, spacing, radii, elevation and the reusable component library are in
+> `src/constants/theme/` and `src/components/`. Contrast pairs are locked by an automated
+> test and colour literals are blocked outside the theme by an ESLint rule. No chart
+> library is installed yet (open question Q3, resolved in Phase 3).
 
 ### Goals
 

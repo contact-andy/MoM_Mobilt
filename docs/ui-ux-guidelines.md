@@ -276,6 +276,53 @@ Every data-driven screen should define:
 
 Avoid blank screens during API loading.
 
+## 17.1 Shipped Component Library (Phase 1)
+
+The design system is implemented in code. Screens must compose from these components
+rather than restating styles.
+
+### Tokens — `src/constants/theme/`
+
+| File | Contents |
+| --- | --- |
+| `colors.ts` | `brand`, `surface`, `text`, `border`, `semantic`, `chart` |
+| `typography.ts` | `fontFamily`, `fontSize`, `lineHeight`, `letterSpacing`, `textStyles` |
+| `spacing.ts` | `spacing` (4 pt scale), `layout` (semantic spacing and sizes) |
+| `radii.ts` | `radii` scale, `componentRadii` |
+| `shadows.ts` | `shadows.card` / `.raised` / `.overlay` (iOS shadow + Android elevation) |
+| `tones.ts` | `tonePalettes` — `base`, `soft`, `text`, `glyph` per semantic tone |
+
+Import from `@/constants/theme`. Raw colour literals are rejected outside the theme by an
+ESLint rule, and every text and icon colour pair is verified against WCAG 2.1 AA by
+`src/components/ui/__tests__/contrast-pairs.test.ts`.
+
+### Components — `src/components/ui/`
+
+| Component | Notes |
+| --- | --- |
+| `AppText` | The only text primitive; named variants replace inline `fontSize`/`color`. Caps OS font scaling at 1.3×. |
+| `Icon`, `IconTile` | Icons come from `@expo/vector-icons` (Ionicons) through the `Icon` wrapper. `IconTile` renders a tinted rounded square. |
+| `Button`, `IconButton` | `primary` / `secondary` / `outline` / `ghost` / `danger`; loading and disabled states are inert; 44 pt touch target. |
+| `Chip`, `SegmentedTabs` | Filter chips, dropdown chips and pill tab groups. |
+| `TextField` | `underline` (approved mockup) and `boxed` variants, with helper text, error text and a secure-text toggle. |
+| `Card`, `SectionHeader`, `ScreenHeader`, `ListRow` | Structure and content blocks. |
+| `StatusBadge`, `MetricCard` | Status is always accompanied by text, never colour alone. `MetricCard` takes pre-formatted values and never computes figures. |
+| `ProgressBar`, `Avatar`, `Banner`, `Divider`, `Skeleton` | Supporting components. |
+| `LoadingState`, `EmptyState`, `ErrorState` | Required states for every data-driven screen (§17). |
+| `GradientSurface` | Brand gold and navy gradient surfaces. |
+
+### Chart containers — `src/components/charts/`
+
+`ChartCard`, `ChartLegend`, `ChartLegendItem` and `ChartOverlay` define the chart layout,
+legend and states. They render no plot, so the charting library can be selected later
+without changing these APIs (see `docs/open-questions.md` Q17).
+
+### Gallery
+
+A development-only gallery of every component and variant is available at
+`/design-system` in development builds. It is not part of production navigation and is
+excluded from production bundles.
+
 ## 18. Design Consistency Rule
 
 Before creating a new component, check whether an existing component can be reused.

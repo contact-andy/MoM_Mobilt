@@ -1,7 +1,6 @@
 /**
  * Global Jest setup.
  *
- * Importing `@testing-library/react-native` registers its built-in Jest
- * matchers (`toBeOnTheScreen`, `toHaveTextContent`, ...) globally.
+ * Importing `@testing-library/react-native` registers its matchers globally.
  */
 import '@testing-library/react-native';

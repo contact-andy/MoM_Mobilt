@@ -8,14 +8,15 @@ It **complements** the Mining Cadastre web/back-office portal; it does not repla
 Public sign-up, applicant registration, application submission, routing, processing and
 approval remain web-only workflows and are out of scope here.
 
-> **Status:** Phase 0 (project foundation) complete. No product feature is implemented yet.
+> **Status:** Phase 0 (foundation) and Phase 1 (design system) complete.
+> No product feature is implemented yet.
 
 ## Current status
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Environment, tooling, architecture skeleton | ✅ Complete |
-| 1 | Design system (tokens, reusable components) | ⬜ Not started |
+| 1 | Design system (tokens, reusable components) | ✅ Complete |
 | 2 | Application shell (login, tabs, drawer, more) | ⬜ Not started |
 | 3+ | Dashboard, licences, revenue, reports, alerts, map, analytics | ⬜ Not started |
 
@@ -41,6 +42,19 @@ npm run android      # start and open on an Android device/emulator
 npm run ios          # start and open on an iOS simulator
 npm run web          # start in the browser
 ```
+
+## Design system
+
+Tokens live in `src/constants/theme/` and the component library in `src/components/ui/`
+and `src/components/charts/`. Import from `@/constants/theme` and `@/components` — never
+restate colours, spacing or typography in a screen. An ESLint rule rejects raw colour
+literals outside the theme, and an automated test locks every text and icon colour pair
+to WCAG 2.1 AA.
+
+A development-only gallery of every component and variant is available at
+`/design-system` in development builds. It is excluded from production bundles.
+
+See `docs/ui-ux-guidelines.md` §17.1 for the component reference.
 
 ## Quality checks
 

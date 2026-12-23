@@ -77,6 +77,10 @@ app/
 │       └── index.tsx
 ```
 
+> **Development-only route:** `/design-system` hosts the design-system gallery.
+> It is not linked from production navigation, redirects to the root route in production
+> builds, and is excluded from production bundles. It is removed before release.
+
 ## 3. Bottom Navigation
 
 ### Dashboard
