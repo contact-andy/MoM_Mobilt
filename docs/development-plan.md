@@ -1,6 +1,6 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0–3 complete** (2026-12-23). Next phase: Phase 4 — Licence Monitoring.
+> **Status: Phase 0–4 complete** (2026-12-23). Next phase: Phase 5 — Revenue Monitoring.
 
 ## Phase 0 — Environment and Repository
 
@@ -142,6 +142,10 @@ Implement the primary executive monitoring screen.
 ---
 
 ## Phase 4 — Licence Monitoring
+
+> **Status: ✅ Complete.** Implemented as a read-only monitoring module with illustrative mock
+> data (`src/features/licences/`). Covers the list, search, filters, expiry buckets, detail and
+> timeline views; excludes all application, approval, renewal and payment workflows.
 
 ### Tasks
 

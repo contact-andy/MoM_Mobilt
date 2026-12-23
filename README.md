@@ -19,7 +19,8 @@ approval remain web-only workflows and are out of scope here.
 | 1 | Design system (tokens, reusable components) | ✅ Complete |
 | 2 | Application shell (tabs, drawer, more, placeholders) | ✅ Complete |
 | 3 | Executive dashboard (illustrative mock data) | ✅ Complete |
-| 4+ | Licences, revenue, reports, alerts, map, analytics | ⬜ Not started |
+| 4 | Licence monitoring (illustrative mock data) | ✅ Complete |
+| 5+ | Revenue, reports, alerts, map, analytics | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
 
@@ -52,6 +53,14 @@ single illustrative mock fixture (`src/features/dashboard/mock.ts`). Period and 
 selectors update the local snapshot; View all and alert actions navigate to the relevant
 placeholder modules. No real Ministry data or application-processing data is shown
 (Q1 resolved in `docs/open-questions.md`).
+
+## Licence monitoring
+
+The Licences tab (`src/features/licences/`) is a read-only monitoring module backed by a typed
+illustrative fixture (`src/features/licences/mock.ts`), not official Ministry records. It provides
+search, status/type/region/expiry filters, expiry monitoring buckets, and a licence detail view
+with organised information, compliance summary and illustrative timeline events. Selecting a
+licence opens `/licence/[id]`. No application, approval, renewal or payment workflows are included.
 
 ## Application shell
 

@@ -31,6 +31,7 @@ export default function AppDrawerLayout() {
       <Drawer.Screen name="settings" />
       <Drawer.Screen name="audit-logs" />
       <Drawer.Screen name="profile" />
+      <Drawer.Screen name="licence/[id]" options={{ drawerItemStyle: { display: 'none' } }} />
       <Drawer.Screen name="documents" />
       <Drawer.Screen name="data-export" />
       <Drawer.Screen name="bookmarks" />

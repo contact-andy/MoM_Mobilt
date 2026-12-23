@@ -1,14 +1,9 @@
-import { ModulePlaceholder } from '@/components/navigation/ModulePlaceholder';
+import { useRouter } from 'expo-router';
 
-/** Licences — placeholder screen. Implemented in Phase 4. */
-export default function LicencesScreen() {
-  return (
-    <ModulePlaceholder
-      title="Licences"
-      description="Monitor licence counts, status, expiry, holder and mineral information."
-      icon="document-text-outline"
-      phase="Phase 4"
-      variant="menu"
-    />
-  );
+import { LicenceListScreen } from '@/features/licences/components/LicenceListScreen';
+
+/** Licence monitoring list (Phase 4). */
+export default function LicencesRoute() {
+  const router = useRouter();
+  return <LicenceListScreen onSelectLicence={(id) => router.navigate(`/licence/${id}`)} />;
 }
