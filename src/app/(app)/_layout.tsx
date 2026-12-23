@@ -36,6 +36,7 @@ export default function AppDrawerLayout() {
         name="revenue-transaction/[reference]"
         options={{ drawerItemStyle: { display: 'none' } }}
       />
+      <Drawer.Screen name="report/[reference]" options={{ drawerItemStyle: { display: 'none' } }} />
       <Drawer.Screen name="documents" />
       <Drawer.Screen name="data-export" />
       <Drawer.Screen name="bookmarks" />

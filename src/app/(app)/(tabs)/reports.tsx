@@ -1,14 +1,9 @@
-import { ModulePlaceholder } from '@/components/navigation/ModulePlaceholder';
+import { useRouter } from 'expo-router';
 
-/** Reports — placeholder screen. Implemented in Phase 6. */
-export default function ReportsScreen() {
-  return (
-    <ModulePlaceholder
-      title="Reports"
-      description="Monitor reporting obligations, submission status and compliance."
-      icon="clipboard-outline"
-      phase="Phase 6"
-      variant="menu"
-    />
-  );
+import { ReportsScreen } from '@/features/reports/components/ReportsScreen';
+
+/** Reports and compliance monitoring (Phase 6). */
+export default function ReportsRoute() {
+  const router = useRouter();
+  return <ReportsScreen onSelectReport={(reference) => router.navigate(`/report/${reference}`)} />;
 }

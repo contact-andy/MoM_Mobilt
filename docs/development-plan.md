@@ -1,6 +1,6 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0–5 complete** (2026-12-23). Next phase: Phase 6 — Reports and Compliance.
+> **Status: Phase 0–6 complete** (2026-12-23). Next phase: Phase 7 — Alerts & Notifications.
 
 ## Phase 0 — Environment and Repository
 
@@ -198,6 +198,12 @@ Implement the primary executive monitoring screen.
 ---
 
 ## Phase 6 — Reports and Compliance
+
+> **Status: ✅ Complete.** Implemented as a read-only monitoring module with typed illustrative
+> fixtures (`src/features/reports/`) reusing licence references. Compliance rate = reports with
+> status Submitted, In Review or Approved whose submissionDate is on or before dueDate ÷ total
+> reports; each report carries its own explicit due date and per-type deadline rule. Excludes
+> submission, approval, editing and document workflows.
 
 ### Tasks
 

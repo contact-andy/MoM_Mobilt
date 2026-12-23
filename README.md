@@ -21,7 +21,8 @@ approval remain web-only workflows and are out of scope here.
 | 3 | Executive dashboard (illustrative mock data) | ✅ Complete |
 | 4 | Licence monitoring (illustrative mock data) | ✅ Complete |
 | 5 | Revenue monitoring (illustrative mock data) | ✅ Complete |
-| 6+ | Reports, alerts, map, analytics | ⬜ Not started |
+| 6 | Reports & compliance monitoring (illustrative mock data) | ✅ Complete |
+| 7+ | Alerts, map, analytics | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
 
@@ -71,6 +72,15 @@ records. It shows collected vs outstanding amounts, period comparison and collec
 breakdowns by category/region/mineral/licence type, monthly and quarterly trends, and a
 searchable, filterable transaction list with detail views at `/revenue-transaction/[reference]`.
 No payment, accounting or approval workflows are included.
+
+## Reports & compliance monitoring
+
+The Reports tab (`src/features/reports/`) is a read-only compliance overview backed by typed
+illustrative fixtures (`src/features/reports/mock.ts`) that reuse licence references from Phase 4.
+It shows status totals (Due, Submitted, In Review, Approved, Rejected, Overdue), an on-time
+compliance rate, overdue summary, regional and reporting-period comparisons, and a searchable,
+filterable report list with detail views at `/report/[reference]`. No submission, approval or
+document workflows are included.
 
 ## Application shell
 
