@@ -1,7 +1,7 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0–7 and Phase 9 complete** (2026-12-23). Phase 8 (Map & geographic
-> monitoring) is not started. Next phase after that: Phase 10.
+> **Status: Phase 0–7, 9 and 10 complete** (2026-12-23). Phase 8 (Map & geographic
+> monitoring) is not started. Next phase: Phase 11.
 
 ## Phase 0 — Environment and Repository
 
@@ -307,6 +307,12 @@ Replace mock services with API services without rewriting the UI architecture.
 ---
 
 ## Phase 10 — Security and Hardening
+
+> **Status: ✅ Complete (foundation).** Authentication UI, session provider, secure
+> storage, 401/403 handling and route/permission guards are implemented. The backend
+> authentication contract is undocumented, so sign-in uses a development-only mock
+> adapter and the backend adapter reports the service as unavailable. See
+> `docs/api-integration.md` and `src/features/auth/README.md`.
 
 ### Tasks
 

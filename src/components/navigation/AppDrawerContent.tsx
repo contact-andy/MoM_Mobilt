@@ -15,7 +15,7 @@ import { brand, semantic, text as textColors } from '@/constants/theme/colors';
 import { componentRadii } from '@/constants/theme/radii';
 import { layout, spacing } from '@/constants/theme/spacing';
 import { useAlertsState } from '@/features/alerts/state';
-import { mockSession } from '@/features/auth';
+import { useAuth } from '@/features/auth/auth-state';
 
 import { navigateTo, toRoutePath } from './navigation';
 
@@ -27,8 +27,12 @@ import { navigateTo, toRoutePath } from './navigation';
  */
 export function AppDrawerContent({ navigation }: DrawerContentComponentProps) {
   const pathname = usePathname();
-  const { permissions } = mockSession;
+  const { permissions, user, signOut } = useAuth();
   const { unreadCount } = useAlertsState();
+  const displayName = user?.displayName ?? 'Higher Officer';
+  const roleTitle = user?.roleTitle ?? '';
+  const organisation = user?.organisation ?? 'Ministry of Mines';
+  const initials = user?.initials ?? 'MO';
 
   const mainItems = DRAWER_MAIN_DESTINATIONS.filter((item) =>
     permissions.includes(item.permission),
@@ -68,7 +72,7 @@ export function AppDrawerContent({ navigation }: DrawerContentComponentProps) {
 
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${mockSession.displayName}, ${mockSession.roleTitle}. Open profile`}
+        accessibilityLabel={`${displayName}, ${roleTitle}. Open profile`}
         onPress={() => {
           navigateTo('/profile');
           navigation.closeDrawer();
@@ -77,19 +81,19 @@ export function AppDrawerContent({ navigation }: DrawerContentComponentProps) {
         testID="drawer-identity"
       >
         <Avatar
-          initials={mockSession.initials}
-          label={`${mockSession.displayName}, ${mockSession.roleTitle}`}
+          initials={initials}
+          label={`${displayName}, ${roleTitle}`}
           size={layout.iconTile + 8}
         />
         <View style={styles.identityText}>
           <AppText variant="subheading" color={textColors.onDark} numberOfLines={1}>
-            {mockSession.displayName}
+            {displayName}
           </AppText>
           <AppText variant="bodySmall" color={textColors.onDarkMuted} numberOfLines={1}>
-            {mockSession.roleTitle}
+            {roleTitle}
           </AppText>
           <AppText variant="caption" color={textColors.onDarkMuted} numberOfLines={1}>
-            {mockSession.organisation}
+            {organisation}
           </AppText>
         </View>
         <Icon name="chevron-forward" size={18} color={textColors.onDarkMuted} />
@@ -118,6 +122,7 @@ export function AppDrawerContent({ navigation }: DrawerContentComponentProps) {
         accessibilityLabel="Log out"
         accessibilityHint="Sign out of the executive monitor"
         onPress={() => {
+          void signOut();
           navigation.closeDrawer();
         }}
         style={({ pressed }) => [styles.logOut, { opacity: pressed ? 0.6 : 1 }]}

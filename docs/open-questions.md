@@ -257,3 +257,14 @@ The following were raised as open questions during the Phase 1 design-system pla
 | **Q40** | Where are the backend API endpoints and contracts? | **Unknown.** The repository contains no OpenAPI/Swagger file, Postman collection or endpoint list, and `EXPO_PUBLIC_API_BASE_URL` is still a placeholder. No endpoint was guessed. `src/services/api/contracts.ts` records every required resource as `awaiting-backend-contract`, and `docs/api-integration.md` lists the missing details. |
 | **Q41** | How are mock and API data sources switched? | `EXPO_PUBLIC_DATA_SOURCE` (`mock` default, or `api`). `resolveDataService` only selects an API service when its contract is verified and available; otherwise the mock service keeps the screen working. `DataSourceBadge` shows whether the displayed data is illustrative or live. |
 | **Q42** | Is Analytics a separate module from the Dashboard/Revenue/Reports screens? | Yes. Analytics is a cross-module comparison (period/scope metrics, licence distribution, revenue trends and breakdowns, compliance trend, regional table) built from the existing fixtures. It does not duplicate the full module screens and adds no new business data. |
+
+---
+
+# Phase 10 decisions (recorded 2026-12-23)
+
+| ID | Question | Decision |
+| --- | --- | --- |
+| **Q43** | Where are authentication tokens stored? | `expo-secure-store` on native (iOS keychain / Android keystore) behind a `SecureKeyValueStore` abstraction. Web has no secure equivalent, so values are memory-only for the tab session and never written to localStorage. Plain AsyncStorage is never used for credentials. |
+| **Q44** | How is mock authentication prevented from reaching production? | Mock sign-in and session restoration are allowed only when `__DEV__` is true and the environment is not `production`. With no verified contract in production the resolver selects the backend adapter, which reports sign-in as unavailable. Stored mock sessions are cleared when mock auth is disabled, and the login screen labels mock mode explicitly. |
+| **Q45** | What is the user/session model before the backend contract exists? | Provisional `AuthUser` (identity, role category, backend permissions, regional data scope) and `AuthSession` (opaque access token, mode, issued/expiry timestamps). JWT claims and refresh-token behaviour are deliberately not assumed; every field requires backend confirmation. |
+| **Q46** | How are unauthorized routes and responses handled? | Routes map to permissions via `requiredPermissionForPath`; unauthorized direct navigation redirects to `/access-denied`. HTTP 401 clears the session once and returns to login (with loop protection); HTTP 403 keeps the session and shows the access-denied state. Permissions are deny-by-default and unknown backend permissions are dropped. |

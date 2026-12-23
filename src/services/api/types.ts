@@ -41,6 +41,16 @@ export interface ApiClientConfig {
   /** Default request timeout in milliseconds. */
   readonly timeoutMs?: number;
   readonly getAuthToken?: TokenProvider;
+  /**
+   * Called when the backend answers 401. The session layer clears the expired session;
+   * it must not retry the request (loop protection lives in the caller).
+   */
+  readonly onUnauthorized?: () => void;
+  /**
+   * Called when the backend answers 403. The session stays valid; the caller shows an
+   * access-denied state.
+   */
+  readonly onForbidden?: () => void;
   /** Injectable fetch for tests and non-standard runtimes. */
   readonly fetchImpl?: typeof fetch;
 }

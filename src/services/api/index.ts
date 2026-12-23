@@ -11,7 +11,13 @@ export {
   isContractAvailable,
 } from './contracts';
 export type { ApiContractStatus, ApiResourceContract } from './contracts';
-export { getApiClient, resetApiClient, setAuthTokenProvider } from './runtime';
+export {
+  getApiClient,
+  resetApiClient,
+  setAuthEventHandlers,
+  setAuthTokenProvider,
+} from './runtime';
+export type { AuthEventHandlers } from './runtime';
 export type {
   ApiClient,
   ApiClientConfig,

@@ -27,6 +27,14 @@ function defineContract(input: Omit<ApiResourceContract, 'status' | 'path'>): Ap
 }
 
 export const API_CONTRACTS = {
+  authentication: defineContract({
+    id: 'authentication',
+    title: 'Authentication',
+    description:
+      'Sign in with Ministry credentials, sign out, and read the current user with roles, permissions and data scope.',
+    notes:
+      'No auth documentation exists. Token format, refresh behaviour, user/permission payload and error codes are all unconfirmed.',
+  }),
   dashboardSummary: defineContract({
     id: 'dashboard-summary',
     title: 'Dashboard summary',

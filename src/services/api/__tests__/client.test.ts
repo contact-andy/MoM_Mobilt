@@ -78,6 +78,52 @@ describe('api client', () => {
     expect(error.toUserMessage()).toMatch(/permission/);
   });
 
+  it('notifies auth handlers for 401 and 403 only', async () => {
+    const onUnauthorized = jest.fn();
+    const onForbidden = jest.fn();
+
+    const unauthorizedClient = createApiClient({
+      baseUrl: 'https://api.test',
+      fetchImpl: async () => makeResponse({}, 401),
+      onUnauthorized,
+      onForbidden,
+    });
+    await expect(unauthorizedClient.request('/me')).rejects.toMatchObject({ status: 401 });
+    expect(onUnauthorized).toHaveBeenCalledTimes(1);
+    expect(onForbidden).not.toHaveBeenCalled();
+
+    const forbiddenClient = createApiClient({
+      baseUrl: 'https://api.test',
+      fetchImpl: async () => makeResponse({}, 403),
+      onUnauthorized,
+      onForbidden,
+    });
+    await expect(forbiddenClient.request('/users')).rejects.toMatchObject({ status: 403 });
+    expect(onUnauthorized).toHaveBeenCalledTimes(1);
+    expect(onForbidden).toHaveBeenCalledTimes(1);
+
+    const failingClient = createApiClient({
+      baseUrl: 'https://api.test',
+      fetchImpl: async () => makeResponse({}, 500),
+      onUnauthorized,
+      onForbidden,
+    });
+    await expect(failingClient.request('/down')).rejects.toMatchObject({ status: 500 });
+    expect(onUnauthorized).toHaveBeenCalledTimes(1);
+    expect(onForbidden).toHaveBeenCalledTimes(1);
+  });
+
+  it('never lets a failing auth handler replace the HTTP error', async () => {
+    const client = createApiClient({
+      baseUrl: 'https://api.test',
+      fetchImpl: async () => makeResponse({}, 401),
+      onUnauthorized: () => {
+        throw new Error('handler failed');
+      },
+    });
+    await expect(client.request('/me')).rejects.toMatchObject({ kind: 'http', status: 401 });
+  });
+
   it('marks 5xx failures as retriable', async () => {
     const fetchImpl = jest.fn(async () => makeResponse({}, 503));
     const client = createApiClient({ baseUrl: 'https://api.test', fetchImpl });

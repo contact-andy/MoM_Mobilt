@@ -22,6 +22,7 @@ Recorded in `src/services/api/contracts.ts` as `API_CONTRACTS`. Every entry is
 
 | Resource | Needed by | Status |
 | --- | --- | --- |
+| Authentication (sign-in, sign-out, current user) | Login / session | ⏳ Awaiting backend contract |
 | Dashboard summary | Dashboard | ⏳ Awaiting backend contract |
 | Licence list / detail | Licences | ⏳ Awaiting backend contract |
 | Revenue summary / transaction | Revenue | ⏳ Awaiting backend contract |
@@ -29,7 +30,8 @@ Recorded in `src/services/api/contracts.ts` as `API_CONTRACTS`. Every entry is
 | Alerts | Alerts & Notifications | ⏳ Awaiting backend contract |
 | Analytics | Analytics | ⏳ Awaiting backend contract |
 
-**Verified endpoints integrated: none.**
+**Verified endpoints integrated: none.** Authentication has no contract either: token format,
+refresh behaviour, user/permission payload and error codes are unconfirmed.
 **Unavailable endpoints: all of the above.**
 
 Missing details that must be supplied before integration:

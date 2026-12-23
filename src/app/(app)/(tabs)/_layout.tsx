@@ -5,6 +5,7 @@ import { TAB_DESTINATIONS } from '@/constants/navigation';
 import { border, brand, text as textColors } from '@/constants/theme/colors';
 import { layout, spacing } from '@/constants/theme/spacing';
 import { textStyles } from '@/constants/theme/typography';
+import { filterByPermission, useAuth } from '@/features/auth';
 
 /**
  * Bottom tab bar: Dashboard, Licences, Revenue, Reports and More.
@@ -13,6 +14,9 @@ import { textStyles } from '@/constants/theme/typography';
  * 2.71 : 1 on white and cannot carry text (decision D1).
  */
 export default function TabsLayout() {
+  const { permissions } = useAuth();
+  const visibleTabs = filterByPermission(TAB_DESTINATIONS, permissions, (tab) => tab.permission);
+
   return (
     <Tabs
       screenOptions={{
@@ -36,6 +40,7 @@ export default function TabsLayout() {
           name={tab.name}
           options={{
             title: tab.label,
+            href: visibleTabs.includes(tab) ? undefined : null,
             tabBarIcon: ({ color, focused }) => (
               <Icon name={focused ? tab.activeIcon : tab.icon} size={22} color={String(color)} />
             ),

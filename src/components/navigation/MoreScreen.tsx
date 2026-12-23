@@ -14,7 +14,7 @@ import {
 } from '@/constants/navigation';
 import { surface, text as textColors } from '@/constants/theme/colors';
 import { layout, spacing } from '@/constants/theme/spacing';
-import { mockSession } from '@/features/auth';
+import { useAuth } from '@/features/auth/auth-state';
 
 import { DrawerMenuButton } from './DrawerMenuButton';
 import { navigateTo } from './navigation';
@@ -24,7 +24,7 @@ import { navigateTo } from './navigation';
  * mockup. Destinations the current role cannot access are hidden.
  */
 export function MoreScreen() {
-  const { permissions } = mockSession;
+  const { permissions } = useAuth();
   const tools = MORE_TOOL_DESTINATIONS.filter((item) => permissions.includes(item.permission));
   const support = MORE_SUPPORT_DESTINATIONS.filter((item) => permissions.includes(item.permission));
 

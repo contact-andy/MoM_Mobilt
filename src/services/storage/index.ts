@@ -3,6 +3,11 @@
  *
  * Secure and local storage abstraction.
  *
- * Populated in Phase 10 — Security and Hardening.
+ * Secrets (tokens and session material) go through `SecureKeyValueStore`, which uses the
+ * platform keychain on native and memory-only storage on web. Never use plain
+ * AsyncStorage/localStorage for credentials.
  */
-export {};
+export { createMemoryStore, createSecureStorage, secureStorage } from './secure-store';
+export type { SecureKeyValueStore } from './secure-store';
+export { createJsonStore } from './json-store';
+export type { JsonStore, JsonStoreConfig } from './json-store';

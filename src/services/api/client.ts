@@ -21,7 +21,26 @@ function joinUrl(baseUrl: string, path: string): string {
  * - normalised `ApiError` failures for HTTP, network, timeout, abort and parse errors.
  */
 export function createApiClient(config: ApiClientConfig): ApiClient {
-  const { baseUrl, timeoutMs = DEFAULT_TIMEOUT_MS, getAuthToken, fetchImpl } = config;
+  const {
+    baseUrl,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    getAuthToken,
+    onUnauthorized,
+    onForbidden,
+    fetchImpl,
+  } = config;
+
+  /**
+   * Auth callbacks are notifications only: a failure inside them must never hide or
+   * replace the original HTTP error.
+   */
+  const notify = (callback?: () => void) => {
+    try {
+      callback?.();
+    } catch {
+      // Deliberately ignored: the request error below is the meaningful failure.
+    }
+  };
 
   return {
     baseUrl,
@@ -66,6 +85,8 @@ export function createApiClient(config: ApiClientConfig): ApiClient {
 
         if (!response.ok) {
           const body = await response.text().catch(() => '');
+          if (response.status === 401) notify(onUnauthorized);
+          if (response.status === 403) notify(onForbidden);
           throw ApiError.fromResponse(response.status, body);
         }
 

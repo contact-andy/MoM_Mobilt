@@ -8,8 +8,9 @@ It **complements** the Mining Cadastre web/back-office portal; it does not repla
 Public sign-up, applicant registration, application submission, routing, processing and
 approval remain web-only workflows and are out of scope here.
 
-> **Status:** Phases 0–7 and 9 complete, all on illustrative mock data.
-> Phase 8 (Map & geographic monitoring) is not started.
+> **Status:** Phases 0–7, 9 and 10 complete, all on illustrative mock data.
+> Phase 8 (Map & geographic monitoring) is not started. Real backend authentication
+> awaits a verified API contract.
 
 ## Current status
 
@@ -25,7 +26,8 @@ approval remain web-only workflows and are out of scope here.
 | 7 | Alerts & notifications (illustrative mock data) | ✅ Complete |
 | 8 | Map & geographic monitoring | ⬜ Not started |
 | 9 | Analytics & API integration foundation (illustrative data) | ✅ Complete |
-| 10+ | Authentication, security and release | ⬜ Not started |
+| 10 | Authentication, session and permission foundation | ✅ Complete |
+| 11+ | Release preparation | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
 
@@ -112,6 +114,17 @@ injectable bearer-token provider for the authentication phase. The data-source l
 `EXPO_PUBLIC_DATA_SOURCE` selects the requested source, and an unverified backend contract
 falls back to mock data. No backend endpoint is integrated yet because no API documentation
 exists in the repository. See `docs/api-integration.md`.
+
+## Authentication & permissions
+
+The app is for authorized Ministry personnel only: there is no registration, sign-up or
+self-service account creation. `src/features/auth/` provides the sign-in screen, session
+provider, secure session persistence and a deny-by-default permission model.
+`expo-secure-store` holds session data on native devices (memory-only on web), the Phase 9
+API client receives the session token through `setAuthTokenProvider`, and 401 clears the
+session while 403 shows an access-denied state without signing out. The backend remains
+authoritative for identity, roles, permissions and data scope. A development-only mock
+adapter keeps the app reviewable; it is disabled in production builds.
 
 ## Application shell
 

@@ -20,8 +20,14 @@ interface RoleProfile {
 }
 
 const ROLE_PROFILES: Record<MockRole, RoleProfile> = {
-  'director-general': { roleTitle: 'Director General', initials: 'DG' },
-  'regional-bureau-head': { roleTitle: 'Regional Bureau Head', initials: 'RB' },
+  'director-general': {
+    roleTitle: 'Director General',
+    initials: 'DG',
+  },
+  'regional-bureau-head': {
+    roleTitle: 'Regional Bureau Head',
+    initials: 'RB',
+  },
 };
 
 /**
