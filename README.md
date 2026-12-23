@@ -20,7 +20,8 @@ approval remain web-only workflows and are out of scope here.
 | 2 | Application shell (tabs, drawer, more, placeholders) | ✅ Complete |
 | 3 | Executive dashboard (illustrative mock data) | ✅ Complete |
 | 4 | Licence monitoring (illustrative mock data) | ✅ Complete |
-| 5+ | Revenue, reports, alerts, map, analytics | ⬜ Not started |
+| 5 | Revenue monitoring (illustrative mock data) | ✅ Complete |
+| 6+ | Reports, alerts, map, analytics | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
 
@@ -61,6 +62,15 @@ illustrative fixture (`src/features/licences/mock.ts`), not official Ministry re
 search, status/type/region/expiry filters, expiry monitoring buckets, and a licence detail view
 with organised information, compliance summary and illustrative timeline events. Selecting a
 licence opens `/licence/[id]`. No application, approval, renewal or payment workflows are included.
+
+## Revenue monitoring
+
+The Revenue tab (`src/features/revenue/`) is a read-only executive overview backed by typed
+illustrative ETB transactions (`src/features/revenue/mock.ts`), not official Ministry financial
+records. It shows collected vs outstanding amounts, period comparison and collection rate,
+breakdowns by category/region/mineral/licence type, monthly and quarterly trends, and a
+searchable, filterable transaction list with detail views at `/revenue-transaction/[reference]`.
+No payment, accounting or approval workflows are included.
 
 ## Application shell
 

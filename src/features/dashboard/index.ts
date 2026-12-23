@@ -6,7 +6,7 @@ export {
   PERIOD_OPTIONS,
   SCOPE_OPTIONS,
 } from './mock';
-export { formatCount, formatDeltaPercent, formatEtb, formatPercent } from './format';
+export { formatCount, formatDeltaPercent, formatEtb, formatPercent, periodLabel } from './format';
 export type {
   DashboardPeriod,
   DashboardScope,

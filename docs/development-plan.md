@@ -1,6 +1,6 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0–4 complete** (2026-12-23). Next phase: Phase 5 — Revenue Monitoring.
+> **Status: Phase 0–5 complete** (2026-12-23). Next phase: Phase 6 — Reports and Compliance.
 
 ## Phase 0 — Environment and Repository
 
@@ -172,6 +172,12 @@ Implement the primary executive monitoring screen.
 ---
 
 ## Phase 5 — Revenue Monitoring
+
+> **Status: ✅ Complete.** Implemented as a read-only executive monitoring module with typed
+> illustrative ETB transaction fixtures (`src/features/revenue/`). Collected revenue is always
+> separated from outstanding amounts; category, region, mineral, licence-type, monthly and
+> period-comparison figures all aggregate from the same transaction source. Excludes payment,
+> accounting and approval workflows.
 
 ### Tasks
 

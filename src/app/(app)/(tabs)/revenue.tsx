@@ -1,14 +1,13 @@
-import { ModulePlaceholder } from '@/components/navigation/ModulePlaceholder';
+import { useRouter } from 'expo-router';
 
-/** Revenue — placeholder screen. Implemented in Phase 5. */
-export default function RevenueScreen() {
+import { RevenueScreen } from '@/features/revenue/components/RevenueScreen';
+
+/** Revenue monitoring list (Phase 5). */
+export default function RevenueRoute() {
+  const router = useRouter();
   return (
-    <ModulePlaceholder
-      title="Revenue"
-      description="Monitor revenue totals, trends, breakdowns and regional comparisons."
-      icon="cash-outline"
-      phase="Phase 5"
-      variant="menu"
+    <RevenueScreen
+      onSelectTransaction={(reference) => router.navigate(`/revenue-transaction/${reference}`)}
     />
   );
 }
