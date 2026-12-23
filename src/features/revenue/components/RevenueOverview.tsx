@@ -18,7 +18,7 @@ export interface RevenueOverviewProps {
 export function RevenueOverview({ snapshot, periodLabel }: RevenueOverviewProps) {
   const { width } = useWindowDimensions();
   const compact = width < 360;
-  const itemWidth = compact ? '100%' : '48.3%';
+  const itemWidth = compact ? '100%' : '48%';
   const size = compact ? 'compact' : 'regular';
 
   const deltaDirection =

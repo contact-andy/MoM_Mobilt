@@ -14,7 +14,7 @@ export interface KpiGridProps {
 export function KpiGrid({ kpis }: KpiGridProps) {
   const { width } = useWindowDimensions();
   const compact = width < 360;
-  const itemWidth = compact ? '100%' : '48.3%';
+  const itemWidth = compact ? '100%' : '48%';
 
   return (
     <View style={styles.grid} testID="dashboard-kpi-grid">

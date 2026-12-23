@@ -5,12 +5,16 @@ import { LoadingState } from '@/components/ui/state/StateViews';
 import { surface } from '@/constants/theme/colors';
 import { spacing } from '@/constants/theme/spacing';
 
-/** Shown while a stored session is being restored. */
-export function AuthLoadingScreen() {
+export interface AuthLoadingScreenProps {
+  readonly message?: string;
+}
+
+/** Shown while a stored session is restored or a route transition completes. */
+export function AuthLoadingScreen({ message = 'Restoring your session…' }: AuthLoadingScreenProps) {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
       <View style={styles.body} testID="auth-loading">
-        <LoadingState message="Restoring your session…" skeletonLines={3} />
+        <LoadingState message={message} skeletonLines={3} />
       </View>
     </SafeAreaView>
   );

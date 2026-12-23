@@ -85,17 +85,6 @@ describe('LoginScreen', () => {
     expect(screen.getByTestId('login-password').props.secureTextEntry).toBe(true);
   });
 
-  it('labels mock authentication as development-only', async () => {
-    await render(<LoginScreen onSignIn={jest.fn(async () => undefined)} mockMode />);
-    expect(screen.getByTestId('login-mock-banner')).toBeOnTheScreen();
-    expect(screen.getByText(/not production sign-in/i)).toBeOnTheScreen();
-  });
-
-  it('omits the mock banner for backend authentication', async () => {
-    await render(<LoginScreen onSignIn={jest.fn(async () => undefined)} />);
-    expect(screen.queryByTestId('login-mock-banner')).toBeNull();
-  });
-
   it('has no registration or password-reset entry', async () => {
     await render(<LoginScreen onSignIn={jest.fn(async () => undefined)} />);
     expect(

@@ -18,7 +18,6 @@ describe('authentication flow', () => {
 
     expect(app.getPathname()).toBe('/login');
     expect(screen.getByTestId('login-form')).toBeOnTheScreen();
-    expect(screen.getByTestId('login-mock-banner')).toBeOnTheScreen();
     expect(screen.getByText(/signed out/i)).toBeOnTheScreen();
 
     await fireEvent.changeText(screen.getByTestId('login-identifier'), 'officer@mines.gov.et');

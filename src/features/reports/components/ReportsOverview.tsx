@@ -32,7 +32,7 @@ export interface ReportsOverviewProps {
 export function ReportsOverview({ snapshot }: ReportsOverviewProps) {
   const { width } = useWindowDimensions();
   const compact = width < 360;
-  const itemWidth = compact ? '100%' : '48.3%';
+  const itemWidth = compact ? '100%' : '48%';
   const size = compact ? 'compact' : 'regular';
 
   return (

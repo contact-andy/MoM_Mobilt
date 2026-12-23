@@ -18,8 +18,6 @@ export interface LoginScreenProps {
   readonly onSignIn: (credentials: AuthCredentials) => Promise<void>;
   /** Session message such as an expired session or a completed sign-out. */
   readonly notice?: string | null;
-  /** True when the development mock adapter is active. */
-  readonly mockMode?: boolean;
 }
 
 interface FieldErrors {
@@ -41,7 +39,7 @@ function validate(identifier: string, password: string, touched: boolean): Field
  * There is deliberately no registration, sign-up or password-reset entry: accounts are
  * provisioned by the Ministry. Error text is safe and never echoes credentials.
  */
-export function LoginScreen({ onSignIn, notice = null, mockMode = false }: LoginScreenProps) {
+export function LoginScreen({ onSignIn, notice = null }: LoginScreenProps) {
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -106,16 +104,6 @@ export function LoginScreen({ onSignIn, notice = null, mockMode = false }: Login
             <AppText variant="bodySmall" color={textColors.secondary} style={styles.subtitle}>
               Use the credentials issued by your Ministry administrator.
             </AppText>
-
-            {mockMode ? (
-              <Banner
-                tone="warning"
-                title="Development sign-in"
-                message="Mock authentication is active. This is not production sign-in."
-                testID="login-mock-banner"
-                style={styles.banner}
-              />
-            ) : null}
 
             {notice ? (
               <Banner

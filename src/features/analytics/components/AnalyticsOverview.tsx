@@ -17,7 +17,7 @@ export interface AnalyticsOverviewProps {
 export function AnalyticsOverview({ snapshot }: AnalyticsOverviewProps) {
   const { width } = useWindowDimensions();
   const compact = width < 360;
-  const itemWidth = compact ? '100%' : '48.3%';
+  const itemWidth = compact ? '100%' : '48%';
 
   return (
     <View style={styles.stack} testID="analytics-overview">
