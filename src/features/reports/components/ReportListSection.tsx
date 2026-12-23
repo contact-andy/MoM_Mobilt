@@ -12,7 +12,7 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { TextField } from '@/components/ui/TextField';
 import { text as textColors } from '@/constants/theme/colors';
 import { spacing } from '@/constants/theme/spacing';
-import { PERIOD_OPTIONS } from '@/features/dashboard';
+import { PERIOD_OPTIONS } from '@/features/dashboard/mock';
 import type { Tone } from '@/types/ui';
 
 import {

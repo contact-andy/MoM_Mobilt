@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,10 +10,11 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { LoadingState, ErrorState } from '@/components/ui/state/StateViews';
 import { surface, text as textColors } from '@/constants/theme/colors';
 import { layout, spacing } from '@/constants/theme/spacing';
-import { PERIOD_OPTIONS } from '@/features/dashboard';
+import { PERIOD_OPTIONS } from '@/features/dashboard/mock';
 
 import { periodLabel } from '../format';
-import { DEFAULT_REVENUE_PERIOD, getRevenueSnapshot } from '../mock';
+import { DEFAULT_REVENUE_PERIOD } from '../mock';
+import { useRevenueSnapshot } from '../service';
 import type { RevenuePeriod } from '../types';
 
 import { RevenueBreakdownSection } from './RevenueBreakdownSection';
@@ -37,7 +38,7 @@ export function RevenueScreen({
 }: RevenueScreenProps) {
   const [period, setPeriod] = useState<RevenuePeriod>(DEFAULT_REVENUE_PERIOD);
   const [showPeriod, setShowPeriod] = useState(false);
-  const snapshot = useMemo(() => getRevenueSnapshot(period), [period]);
+  const { data: snapshot } = useRevenueSnapshot(period);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -104,6 +105,8 @@ export function RevenueScreen({
             onRetry={onRetry}
             testID="revenue-error"
           />
+        ) : !snapshot ? (
+          <LoadingState message="Loading revenue…" skeletonLines={5} testID="revenue-loading" />
         ) : (
           <>
             <RevenueOverview snapshot={snapshot} periodLabel={periodLabel(period)} />

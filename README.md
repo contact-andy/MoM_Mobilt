@@ -8,8 +8,8 @@ It **complements** the Mining Cadastre web/back-office portal; it does not repla
 Public sign-up, applicant registration, application submission, routing, processing and
 approval remain web-only workflows and are out of scope here.
 
-> **Status:** Phase 0 (foundation) and Phase 1 (design system) complete.
-> No product feature is implemented yet.
+> **Status:** Phases 0–7 and 9 complete, all on illustrative mock data.
+> Phase 8 (Map & geographic monitoring) is not started.
 
 ## Current status
 
@@ -23,7 +23,9 @@ approval remain web-only workflows and are out of scope here.
 | 5 | Revenue monitoring (illustrative mock data) | ✅ Complete |
 | 6 | Reports & compliance monitoring (illustrative mock data) | ✅ Complete |
 | 7 | Alerts & notifications (illustrative mock data) | ✅ Complete |
-| 8+ | Map, analytics | ⬜ Not started |
+| 8 | Map & geographic monitoring | ⬜ Not started |
+| 9 | Analytics & API integration foundation (illustrative data) | ✅ Complete |
+| 10+ | Authentication, security and release | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
 
@@ -91,6 +93,25 @@ It groups alerts by category and priority, supports search and category/priority
 filters, and links each alert to its related module or detail screen at `/alerts/[id]`.
 Read state is local to the session (mark as read/unread, mark all as read) and drives the
 unread badge on the drawer entry. No push, SMS, email or backend notification delivery exists.
+
+## Analytics
+
+The Analytics screen (`src/features/analytics/`) aggregates the existing local fixtures across
+licences, revenue and reports for a selected reporting period and scope. It shows executive
+metrics with period comparison, licence distribution/type/trend, revenue collection trend and
+breakdowns by category/region/mineral, report compliance trend and a regional performance
+comparison. It reuses the dashboard period/scope conventions and the Phase 1 chart containers;
+all figures are illustrative, and a data-source badge makes that explicit.
+
+## API integration
+
+The API layer (`src/services/api/`) provides a centralised client with typed transport models,
+normalised `ApiError` handling, request timeouts, query encoding, pagination helpers and an
+injectable bearer-token provider for the authentication phase. The data-source layer
+(`src/services/data-source/`) keeps mock and API implementations interchangeable per feature;
+`EXPO_PUBLIC_DATA_SOURCE` selects the requested source, and an unverified backend contract
+falls back to mock data. No backend endpoint is integrated yet because no API documentation
+exists in the repository. See `docs/api-integration.md`.
 
 ## Application shell
 
@@ -165,6 +186,7 @@ which it will be populated. The full structure is specified in `docs/architectur
 - `docs/ui-ux-guidelines.md` — visual identity, components and states
 - `docs/navigation.md` — navigation model and route structure
 - `docs/architecture.md` — layering, API boundary and conventions
+- `docs/api-integration.md` — API contract status, client and data-source architecture
 - `docs/development-plan.md` — phased roadmap
 - `docs/testing-strategy.md` — test levels and critical journeys
 - `docs/open-questions.md` — **unresolved product/design questions; read before Phase 3**

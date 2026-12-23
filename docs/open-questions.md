@@ -244,5 +244,16 @@ The following were raised as open questions during the Phase 1 design-system pla
 | **Q34** | What colour is the active bottom-tab label? | `brand.goldInk` (#8A6410), not brand gold. The approved mockup uses #C59620, which reaches only 2.71 : 1 on white. This follows decision D1, which requires gold text to use `goldInk`. |
 | **Q35** | What does "Log out" do before authentication exists? | The entry is present, as the navigation specification requires, but it has no session to end. It closes the drawer only. Sign-out behaviour is implemented with the authentication phase. |
 | **Q36** | Should the drawer show the officer's identity? | Yes. The approved mockup shows a user block with initials, name, role and organisation. It is a button that opens `/profile`, which replaces the chevron with a forward chevron. |
-| **Q37** | Are alert badges shown in the drawer? | No. The approved mockup shows a dot on "Alerts & Notifications", but notifications are out of scope for this phase, so no badge is rendered rather than showing fabricated data. |
+| **Q37** | Are alert badges shown in the drawer? | No badge in Phase 2. **Superseded in Phase 7:** the drawer now shows the live unread count from the local alert read state (Q39). |
 | **Q38** | How is the drawer rendered under test? | `react-native-reanimated/jest/resolver` is configured in `jest.config.js`. Without it the drawer's native-only modules fail under Jest, because the Worklets native part does not exist in the test environment. |
+
+---
+
+# Phase 7 & 9 decisions (recorded 2026-12-23)
+
+| ID | Question | Decision |
+| --- | --- | --- |
+| **Q39** | Is the drawer alert badge connected to real state? | Yes. The badge renders the unread count from the local alert read state (mark read/unread, mark all read) and disappears at zero. It is not a hardcoded number, but the state is session-local mock data — no notification backend exists. |
+| **Q40** | Where are the backend API endpoints and contracts? | **Unknown.** The repository contains no OpenAPI/Swagger file, Postman collection or endpoint list, and `EXPO_PUBLIC_API_BASE_URL` is still a placeholder. No endpoint was guessed. `src/services/api/contracts.ts` records every required resource as `awaiting-backend-contract`, and `docs/api-integration.md` lists the missing details. |
+| **Q41** | How are mock and API data sources switched? | `EXPO_PUBLIC_DATA_SOURCE` (`mock` default, or `api`). `resolveDataService` only selects an API service when its contract is verified and available; otherwise the mock service keeps the screen working. `DataSourceBadge` shows whether the displayed data is illustrative or live. |
+| **Q42** | Is Analytics a separate module from the Dashboard/Revenue/Reports screens? | Yes. Analytics is a cross-module comparison (period/scope metrics, licence distribution, revenue trends and breakdowns, compliance trend, regional table) built from the existing fixtures. It does not duplicate the full module screens and adds no new business data. |

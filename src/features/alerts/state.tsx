@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
-import { MOCK_ALERTS } from './mock';
+import { getFallbackAlertRecords, useAlertRecords } from './service';
 import type { AlertRecord } from './types';
 
 export interface AlertsStateValue {
@@ -15,7 +15,7 @@ export interface AlertsStateValue {
 const AlertsContext = createContext<AlertsStateValue | null>(null);
 
 function createInitialValue(): AlertsStateValue {
-  const alerts = MOCK_ALERTS;
+  const alerts = getFallbackAlertRecords();
   return {
     alerts,
     unreadCount: alerts.filter((alert) => !alert.isRead).length,
@@ -28,25 +28,39 @@ function createInitialValue(): AlertsStateValue {
 
 const fallbackValue = createInitialValue();
 
-/** Local in-memory read-state store for illustrative alerts (no backend). */
+/**
+ * Local in-memory read-state store for illustrative alerts (no backend).
+ *
+ * Records come from the alerts data source; read state is a client-side overlay
+ * so marking an alert read never mutates the shared fixture.
+ */
 export function AlertsProvider({ children }: { readonly children: ReactNode }) {
-  const [alerts, setAlerts] = useState<readonly AlertRecord[]>(MOCK_ALERTS);
+  const { data } = useAlertRecords();
+  const records = useMemo(() => data ?? [], [data]);
+  const [readOverrides, setReadOverrides] = useState<Record<string, boolean>>({});
+
+  const alerts = useMemo(
+    () =>
+      records.map((alert) => {
+        const override = readOverrides[alert.id];
+        return override === undefined ? alert : { ...alert, isRead: override };
+      }),
+    [records, readOverrides],
+  );
 
   const markAsRead = useCallback((id: string) => {
-    setAlerts((prev) =>
-      prev.map((alert) => (alert.id === id ? { ...alert, isRead: true } : alert)),
-    );
+    setReadOverrides((prev) => ({ ...prev, [id]: true }));
   }, []);
 
   const markAsUnread = useCallback((id: string) => {
-    setAlerts((prev) =>
-      prev.map((alert) => (alert.id === id ? { ...alert, isRead: false } : alert)),
-    );
+    setReadOverrides((prev) => ({ ...prev, [id]: false }));
   }, []);
 
   const markAllAsRead = useCallback(() => {
-    setAlerts((prev) => prev.map((alert) => (alert.isRead ? alert : { ...alert, isRead: true })));
-  }, []);
+    setReadOverrides(
+      Object.fromEntries(records.map((alert) => [alert.id, true])) as Record<string, boolean>,
+    );
+  }, [records]);
 
   const value = useMemo<AlertsStateValue>(
     () => ({

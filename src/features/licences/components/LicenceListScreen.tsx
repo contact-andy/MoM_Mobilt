@@ -10,7 +10,8 @@ import { TextField } from '@/components/ui/TextField';
 import { surface, text as textColors } from '@/constants/theme/colors';
 import { layout, spacing } from '@/constants/theme/spacing';
 
-import { DEFAULT_LICENCE_FILTERS, MOCK_LICENCES, MOCK_TODAY, filterLicences } from '../mock';
+import { DEFAULT_LICENCE_FILTERS, MOCK_TODAY, filterLicences } from '../mock';
+import { useLicences } from '../service';
 import type { ExpiryBucket, Licence, LicenceFilters } from '../types';
 
 import { ExpirySummaryCard } from './ExpirySummaryCard';
@@ -34,7 +35,9 @@ export function LicenceListScreen({
 }: LicenceListScreenProps) {
   const [filters, setFilters] = useState<LicenceFilters>(DEFAULT_LICENCE_FILTERS);
   const today = useMemo(() => new Date(`${MOCK_TODAY}T00:00:00Z`), []);
-  const results = useMemo(() => filterLicences(MOCK_LICENCES, filters, today), [filters, today]);
+  const { data: licences } = useLicences();
+  const records = useMemo(() => licences ?? [], [licences]);
+  const results = useMemo(() => filterLicences(records, filters, today), [records, filters, today]);
 
   const renderItem = ({ item }: { item: Licence }) => (
     <LicenceCard licence={item} today={today} onPress={() => onSelectLicence(item.id)} />
@@ -70,7 +73,7 @@ export function LicenceListScreen({
           />
 
           <ExpirySummaryCard
-            licences={MOCK_LICENCES}
+            licences={records}
             today={today}
             selectedBucket={filters.expiry}
             onSelectBucket={(expiry: ExpiryBucket | 'All') =>

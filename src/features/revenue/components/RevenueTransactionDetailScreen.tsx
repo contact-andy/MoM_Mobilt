@@ -12,7 +12,8 @@ import { spacing } from '@/constants/theme/spacing';
 import type { Tone } from '@/types/ui';
 
 import { formatEtb, periodLabel } from '../format';
-import { REVENUE_CATEGORIES, getRevenueTransaction } from '../mock';
+import { REVENUE_CATEGORIES } from '../mock';
+import { useRevenueTransaction } from '../service';
 import type { RevenueTransaction } from '../types';
 
 const statusTones: Record<RevenueTransaction['status'], Tone> = {
@@ -30,7 +31,7 @@ export function RevenueTransactionDetailScreen({
   reference,
   onBack,
 }: RevenueTransactionDetailScreenProps) {
-  const transaction = getRevenueTransaction(reference);
+  const { data: transaction } = useRevenueTransaction(reference);
 
   if (!transaction) {
     return (

@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,7 +9,7 @@ import { ErrorState, LoadingState } from '@/components/ui/state/StateViews';
 import { surface, text as textColors } from '@/constants/theme/colors';
 import { layout, spacing } from '@/constants/theme/spacing';
 
-import { getComplianceSnapshot } from '../mock';
+import { useComplianceSnapshot } from '../service';
 
 import { ComplianceSection } from './ComplianceSection';
 import { ReportListSection } from './ReportListSection';
@@ -30,7 +29,7 @@ export function ReportsScreen({
   error = null,
   onRetry,
 }: ReportsScreenProps) {
-  const snapshot = useMemo(() => getComplianceSnapshot(), []);
+  const { data: snapshot } = useComplianceSnapshot();
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
@@ -67,6 +66,8 @@ export function ReportsScreen({
             onRetry={onRetry}
             testID="reports-error"
           />
+        ) : !snapshot ? (
+          <LoadingState message="Loading reports…" skeletonLines={5} testID="reports-loading" />
         ) : (
           <>
             <ReportsOverview snapshot={snapshot} />

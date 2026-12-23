@@ -16,7 +16,8 @@ import { tonePalettes } from '@/constants/theme/tones';
 import type { Tone } from '@/types/ui';
 
 import { EXPIRY_BUCKET_LABELS, daysUntil, getExpiryBucket } from '../expiry';
-import { MOCK_LICENCES, MOCK_TODAY } from '../mock';
+import { MOCK_TODAY } from '../mock';
+import { useLicence } from '../service';
 import type { Licence } from '../types';
 
 const statusTones: Record<Licence['status'], Tone> = {
@@ -39,7 +40,7 @@ export interface LicenceDetailScreenProps {
 
 /** Detailed read-only view of a single illustrative licence, including its timeline. */
 export function LicenceDetailScreen({ licenceId, onBack }: LicenceDetailScreenProps) {
-  const licence = MOCK_LICENCES.find((item) => item.id === licenceId);
+  const { data: licence } = useLicence(licenceId);
   const today = useMemo(() => new Date(`${MOCK_TODAY}T00:00:00Z`), []);
 
   if (!licence) {

@@ -1,14 +1,6 @@
-import { ModulePlaceholder } from '@/components/navigation/ModulePlaceholder';
+import { AnalyticsScreen } from '@/features/analytics';
 
-/** Analytics — placeholder screen. Implemented in Phase 8. */
-export default function AnalyticsScreen() {
-  return (
-    <ModulePlaceholder
-      title="Analytics"
-      description="Deeper trends and comparisons across time, region, licence type and mineral."
-      icon="analytics-outline"
-      phase="Phase 8"
-      variant="menu"
-    />
-  );
+/** Analytics (Phase 9) — cross-module executive indicators. */
+export default function AnalyticsRoute() {
+  return <AnalyticsScreen />;
 }

@@ -11,7 +11,7 @@ import { surface, text as textColors } from '@/constants/theme/colors';
 import { spacing } from '@/constants/theme/spacing';
 import type { Tone } from '@/types/ui';
 
-import { getReportByReference } from '../mock';
+import { useReport } from '../service';
 import type { ReportStatus } from '../types';
 
 const STATUS_TONES: Record<ReportStatus, Tone> = {
@@ -30,7 +30,7 @@ export interface ReportDetailScreenProps {
 
 /** Read-only detail view of a single illustrative report obligation. */
 export function ReportDetailScreen({ reference, onBack }: ReportDetailScreenProps) {
-  const report = getReportByReference(reference);
+  const { data: report } = useReport(reference);
 
   if (!report) {
     return (

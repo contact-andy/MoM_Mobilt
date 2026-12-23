@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -9,17 +9,13 @@ import { Chip } from '@/components/ui/Chip';
 import { IconButton } from '@/components/ui/IconButton';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { LoadingState } from '@/components/ui/state/StateViews';
 import { surface, text as textColors } from '@/constants/theme/colors';
 import { layout, spacing } from '@/constants/theme/spacing';
 
 import { periodLabel, scopeLabel } from '../format';
-import {
-  DEFAULT_PERIOD,
-  DEFAULT_SCOPE,
-  PERIOD_OPTIONS,
-  SCOPE_OPTIONS,
-  getDashboardSnapshot,
-} from '../mock';
+import { DEFAULT_PERIOD, DEFAULT_SCOPE, PERIOD_OPTIONS, SCOPE_OPTIONS } from '../mock';
+import { useDashboardSnapshot } from '../service';
 import type { DashboardPeriod, DashboardScope } from '../types';
 
 import { KpiGrid } from './KpiGrid';
@@ -42,7 +38,16 @@ export function DashboardScreen() {
   const [showPeriod, setShowPeriod] = useState(false);
   const [showScope, setShowScope] = useState(false);
 
-  const snapshot = useMemo(() => getDashboardSnapshot(period, scope), [period, scope]);
+  const { data: snapshot } = useDashboardSnapshot(period, scope);
+
+  if (!snapshot) {
+    return (
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+        <ScreenHeader title="Dashboard" leftSlot={<DrawerMenuButton />} style={styles.header} />
+        <LoadingState message="Loading dashboard…" skeletonLines={4} />
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>

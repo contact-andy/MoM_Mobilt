@@ -1,6 +1,7 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0–7 complete** (2026-12-23). Next phase: Phase 8.
+> **Status: Phase 0–7 and Phase 9 complete** (2026-12-23). Phase 8 (Map & geographic
+> monitoring) is not started. Next phase after that: Phase 10.
 
 ## Phase 0 — Environment and Repository
 
@@ -271,6 +272,12 @@ Implement the primary executive monitoring screen.
 ---
 
 ## Phase 9 — API Integration
+
+> **Status: ✅ Complete (foundation).** The reusable API client, error handling, timeout,
+> pagination, query encoding, contract registry and mock↔API data-source architecture are
+> implemented, together with the executive Analytics module. **No endpoint is integrated**
+> because the repository contains no backend API documentation; the illustrative mock
+> sources remain active. See `docs/api-integration.md`.
 
 ### Tasks
 

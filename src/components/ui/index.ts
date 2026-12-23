@@ -60,3 +60,6 @@ export type { MetricCardProps, MetricDirection, MetricSize } from './MetricCard'
 
 export { LoadingState, EmptyState, ErrorState } from './state/StateViews';
 export type { EmptyStateProps, ErrorStateProps, LoadingStateProps } from './state/StateViews';
+
+export { DataSourceBadge } from './DataSourceBadge';
+export type { DataSourceBadgeProps } from './DataSourceBadge';
