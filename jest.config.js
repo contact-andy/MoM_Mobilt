@@ -9,6 +9,12 @@ const expoPreset = require('jest-expo/jest-preset');
  */
 module.exports = {
   ...expoPreset,
+  /**
+   * `react-native-reanimated` ships a Jest resolver that resolves its native-only modules
+   * to their web implementations. Without it the drawer layout fails under Jest, because
+   * the native Worklets module has no native part in the test environment.
+   */
+  resolver: 'react-native-reanimated/jest/resolver',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
     ...expoPreset.moduleNameMapper,

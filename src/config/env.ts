@@ -11,6 +11,9 @@
 
 export type AppEnvironment = 'development' | 'staging' | 'production';
 
+/** Mock roles used by the application shell until the identity service is connected. */
+export type MockRole = 'director-general' | 'regional-bureau-head';
+
 export interface AppEnv {
   /** Base URL of the backend API. Placeholder until the API contract exists. */
   readonly apiBaseUrl: string;
@@ -18,11 +21,15 @@ export interface AppEnv {
   readonly environment: AppEnvironment;
   /** Version of the application bundle. */
   readonly appVersion: string;
+  /** Mock role driving permission-aware navigation. */
+  readonly mockRole: MockRole;
 }
 
 const PLACEHOLDER_API_BASE_URL = 'https://api.example.invalid';
 
 const ENVIRONMENTS: readonly AppEnvironment[] = ['development', 'staging', 'production'];
+
+const MOCK_ROLES: readonly MockRole[] = ['director-general', 'regional-bureau-head'];
 
 function readEnvironment(): AppEnvironment {
   const raw = process.env.EXPO_PUBLIC_ENVIRONMENT?.trim().toLowerCase();
@@ -42,10 +49,16 @@ function readAppVersion(): string {
   return raw && raw.length > 0 ? raw : '0.0.0';
 }
 
+function readMockRole(): MockRole {
+  const raw = process.env.EXPO_PUBLIC_MOCK_ROLE?.trim().toLowerCase();
+  return MOCK_ROLES.find((value) => value === raw) ?? 'director-general';
+}
+
 export const env: AppEnv = Object.freeze({
   apiBaseUrl: readApiBaseUrl(),
   environment: readEnvironment(),
   appVersion: readAppVersion(),
+  mockRole: readMockRole(),
 });
 
 /** True when the app is running against a non-production environment. */

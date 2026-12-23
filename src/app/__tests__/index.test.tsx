@@ -1,12 +1,9 @@
-import { render, screen } from '@testing-library/react-native';
+import { renderRouter, screen } from 'expo-router/testing-library';
 
-import ScaffoldScreen from '../index';
-
-describe('ScaffoldScreen', () => {
-  it('renders the Phase 0 placeholder', async () => {
-    await render(<ScaffoldScreen />);
-
-    expect(screen.getByText('Scaffold')).toBeOnTheScreen();
-    expect(screen.getByText('Phase 0 complete')).toBeOnTheScreen();
+describe('root route', () => {
+  it('forwards into the application shell', async () => {
+    const app = await renderRouter({ appDir: 'src/app', overrides: {} }, { initialUrl: '/' });
+    expect(app.getPathname()).toBe('/');
+    expect(screen.getByRole('header', { name: 'Dashboard' })).toBeOnTheScreen();
   });
 });

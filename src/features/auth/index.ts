@@ -1,8 +1,10 @@
-/**
- * Public surface of `src/features/auth`.
- *
- * Authentication feature logic (login form, session state, permissions).
- *
- * Populated in Phase 2 — Application Shell.
- */
-export {};
+export {
+  ALL_PERMISSIONS,
+  ROLE_PERMISSIONS,
+  filterByPermission,
+  hasPermission,
+} from './permissions';
+export type { MockRole, Permission } from './permissions';
+
+export { mockSession } from './session';
+export type { MockSession } from './session';

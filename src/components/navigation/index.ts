@@ -1,8 +1,6 @@
-/**
- * Public surface of `src/components/navigation`.
- *
- * Navigation chrome (screen header, drawer/sidebar, bottom tab bar, notification bell).
- *
- * Populated in Phase 2 — Application Shell.
- */
-export {};
+export { AppDrawerContent } from './AppDrawerContent';
+export { DrawerMenuButton } from './DrawerMenuButton';
+export { ModulePlaceholder } from './ModulePlaceholder';
+export type { ModulePlaceholderProps } from './ModulePlaceholder';
+export { MoreScreen } from './MoreScreen';
+export { navigateTo, toRoutePath } from './navigation';

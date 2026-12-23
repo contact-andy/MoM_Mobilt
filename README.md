@@ -17,7 +17,7 @@ approval remain web-only workflows and are out of scope here.
 | --- | --- | --- |
 | 0 | Environment, tooling, architecture skeleton | ✅ Complete |
 | 1 | Design system (tokens, reusable components) | ✅ Complete |
-| 2 | Application shell (login, tabs, drawer, more) | ⬜ Not started |
+| 2 | Application shell (tabs, drawer, more, placeholders) | ✅ Complete |
 | 3+ | Dashboard, licences, revenue, reports, alerts, map, analytics | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
@@ -42,6 +42,22 @@ npm run android      # start and open on an Android device/emulator
 npm run ios          # start and open on an iOS simulator
 npm run web          # start in the browser
 ```
+
+## Application shell
+
+The shell lives in `src/app/(app)/`:
+
+- **Bottom tabs** — Dashboard, Licences, Revenue, Reports, More.
+- **Drawer** — the four primary modules plus Alerts & Notifications, Map and Analytics;
+  Users, Settings and Audit Logs under Administration; Log out at the foot. Entries the
+  current role cannot access are hidden.
+- **More** — Document Library, Data Export, Bookmarks, Calendar, Help & Support, Feedback
+  and About App.
+- Every destination is a placeholder screen with the shared header and design system.
+
+`src/constants/navigation.ts` declares each destination once. The mock role is selected
+with `EXPO_PUBLIC_MOCK_ROLE` (`director-general` or `regional-bureau-head`); the backend
+becomes authoritative for permissions later.
 
 ## Design system
 

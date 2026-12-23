@@ -81,6 +81,46 @@ app/
 > It is not linked from production navigation, redirects to the root route in production
 > builds, and is excluded from production bundles. It is removed before release.
 
+### Implemented Structure (Phase 2)
+
+```text
+app/
+├── _layout.tsx                  # root stack
+├── index.tsx                    # redirects into the shell
+├── design-system.tsx            # development-only gallery
+└── (app)/
+    ├── _layout.tsx              # drawer navigator + sidebar content
+    ├── (tabs)/
+    │   ├── _layout.tsx          # bottom tab bar
+    │   ├── index.tsx            # Dashboard
+    │   ├── licences.tsx         # Licences
+    │   ├── revenue.tsx          # Revenue
+    │   ├── reports.tsx          # Reports
+    │   └── more.tsx             # More
+    ├── alerts.tsx               # Alerts & Notifications
+    ├── map.tsx                  # Map
+    ├── analytics.tsx            # Analytics
+    ├── users.tsx                # Users            (permission gated)
+    ├── settings.tsx             # Settings
+    ├── audit-logs.tsx           # Audit Logs       (permission gated)
+    ├── profile.tsx              # Profile
+    ├── documents.tsx            # Document Library
+    ├── data-export.tsx          # Data Export
+    ├── bookmarks.tsx            # Bookmarks
+    ├── calendar.tsx             # Calendar
+    ├── help.tsx                 # Help & Support
+    ├── feedback.tsx             # Feedback
+    └── about.tsx                # About App
+```
+
+The drawer mirrors the four primary modules, as required by §4, so those destinations are
+intentionally shared between the tab bar and the drawer. Every other destination has one
+route only.
+
+Drawer and More entries the current role cannot access are hidden, not disabled
+(`src/features/auth/permissions.ts`). The permission set is a mock until the identity
+service is connected; the backend remains authoritative.
+
 ## 3. Bottom Navigation
 
 ### Dashboard

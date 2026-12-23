@@ -1,6 +1,6 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0 and Phase 1 complete** (2026-12-23). Next phase: Phase 2 — Application Shell.
+> **Status: Phase 0, Phase 1 and Phase 2 complete** (2026-12-23). Next phase: Phase 3 — Executive Dashboard.
 
 ## Phase 0 — Environment and Repository
 
@@ -76,6 +76,12 @@ Create the common visual foundation.
 ---
 
 ## Phase 2 — Application Shell
+
+> **Status: ✅ Complete.** Implemented directly (no separate planning document).
+> Bottom tabs (Dashboard, Licences, Revenue, Reports, More), the navy drawer with
+> permission-aware entries, the More screen and placeholder screens for every destination
+> are in place. Authentication, API integration and business functionality remain out of
+> scope. See `docs/open-questions.md` for the Phase 2 decisions.
 
 ### Goals
 

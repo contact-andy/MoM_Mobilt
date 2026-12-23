@@ -228,3 +228,18 @@ The following were raised as open questions during the Phase 1 design-system pla
 | **Q28** | Input underline — the mockup's hairline is too faint to count as a control boundary (WCAG 1.4.11) | `border.strong #7A8899` (3.61 : 1) is used for the input boundary. `border.default` remains decorative only. |
 | **Q29** | Icon set for gold tiles | `brand.goldDeep #A05809` for glyphs on `brand.goldSoft`, matching the approved mockup exactly. `brand.goldInk` is used where the glyph carries text-level meaning. |
 | **Q30** | Showcase exclusion from production builds | The gallery is `require`d only inside the `__DEV__` branch of `src/app/design-system.tsx`, so Metro excludes it from production bundles. Verified against iOS and web production exports. |
+
+---
+
+# Phase 2 decisions (recorded 2026-12-23)
+
+| ID | Question | Decision |
+| --- | --- | --- |
+| **Q31** | Which navigation library provides the drawer? | **No new dependency.** Expo Router 58 ships `expo-router/drawer` (react-native-drawer-layout is already an expo-router dependency) and `expo-router/tabs`. The tab bar uses the JS bottom tabs rather than native tabs, so the design system's icons and labels are used unchanged on both platforms. |
+| **Q32** | How is the mock permission set selected? | `EXPO_PUBLIC_MOCK_ROLE` selects the mock role (`director-general` or `regional-bureau-head`). Default is `director-general`. Set it to `regional-bureau-head` to review the drawer with the Users and Audit Logs entries hidden. The backend becomes authoritative later. |
+| **Q33** | Where do navigation destinations live? | `src/constants/navigation.ts` holds every destination once — tab bar, drawer and More all read from it, so a destination cannot be duplicated or given two routes. |
+| **Q34** | What colour is the active bottom-tab label? | `brand.goldInk` (#8A6410), not brand gold. The approved mockup uses #C59620, which reaches only 2.71 : 1 on white. This follows decision D1, which requires gold text to use `goldInk`. |
+| **Q35** | What does "Log out" do before authentication exists? | The entry is present, as the navigation specification requires, but it has no session to end. It closes the drawer only. Sign-out behaviour is implemented with the authentication phase. |
+| **Q36** | Should the drawer show the officer's identity? | Yes. The approved mockup shows a user block with initials, name, role and organisation. It is a button that opens `/profile`, which replaces the chevron with a forward chevron. |
+| **Q37** | Are alert badges shown in the drawer? | No. The approved mockup shows a dot on "Alerts & Notifications", but notifications are out of scope for this phase, so no badge is rendered rather than showing fabricated data. |
+| **Q38** | How is the drawer rendered under test? | `react-native-reanimated/jest/resolver` is configured in `jest.config.js`. Without it the drawer's native-only modules fail under Jest, because the Worklets native part does not exist in the test environment. |
