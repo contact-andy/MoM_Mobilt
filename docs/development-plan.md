@@ -1,0 +1,340 @@
+# Development Plan — Mining Cadastre Executive Monitoring Mobile App
+
+> **Status: Phase 0 complete** (2026-12-23). Next phase: Phase 1 — Documentation and Design System.
+
+## Phase 0 — Environment and Repository
+
+> **Status: ✅ Complete.** Executed via `plans/01-phase-0-foundation.md`.
+> Project starts, TypeScript passes, lint passes, tests pass, and the repository is
+> initialised and committed. The GitHub remote is intentionally deferred (see
+> `docs/open-questions.md` Q10).
+
+### Goals
+
+Establish a reproducible development environment.
+
+### Tasks
+
+- Create Expo React Native TypeScript project
+- Verify Node/npm
+- Configure Git
+- Create GitHub repository
+- Initialize OpenCode
+- Create AGENTS.md
+- Configure linting/formatting
+- Configure TypeScript
+- Configure testing foundation
+
+### Exit Criteria
+
+- Project starts successfully
+- TypeScript passes
+- Lint passes
+- Basic test passes
+- Repository is committed
+
+---
+
+## Phase 1 — Documentation and Design System
+
+### Goals
+
+Create the common visual foundation.
+
+### Tasks
+
+- Implement color tokens
+- Typography tokens
+- Spacing tokens
+- Border radius tokens
+- Shadows/elevation
+- Button
+- Text
+- Input
+- Card
+- Badge
+- MetricCard
+- SectionHeader
+- ScreenHeader
+- EmptyState
+- LoadingState
+- ErrorState
+
+### Exit Criteria
+
+- Shared components exist
+- No screen-specific brand colors
+- Component examples can be rendered
+- UI is consistent with approved design
+
+---
+
+## Phase 2 — Application Shell
+
+### Goals
+
+Implement navigation and authentication structure.
+
+### Tasks
+
+- Login screen
+- Auth layout
+- Protected app layout
+- Bottom tabs
+- Sidebar/drawer
+- More screen
+- Profile
+- Logout flow
+- Permission-aware menu foundation
+
+### Exit Criteria
+
+- User can navigate all main modules
+- Protected routes cannot be accessed without authentication
+- Logout returns to login
+- Navigation works on supported device sizes
+
+---
+
+## Phase 3 — Executive Dashboard
+
+### Goals
+
+Implement the primary executive monitoring screen.
+
+### Tasks
+
+- KPI cards
+- Period filter
+- Licence summary
+- Revenue summary
+- Reports summary
+- Compliance summary
+- Trend charts
+- Regional summary
+- Alert summary
+
+### Exit Criteria
+
+- Dashboard matches approved UI
+- Mock data is used
+- Loading/empty/error states exist
+- Charts are readable
+- No API dependency yet
+
+---
+
+## Phase 4 — Licence Monitoring
+
+### Tasks
+
+- Licence list
+- Search
+- Filters
+- Status tabs
+- Licence type summary
+- Licence detail
+- Expiry timeline
+- Holder
+- Reports
+- Payments
+- Compliance
+- Timeline
+
+### Exit Criteria
+
+- User can search/filter licences
+- User can open licence details
+- Expiring licences are visually clear
+- Mock data works
+
+---
+
+## Phase 5 — Revenue Monitoring
+
+### Tasks
+
+- Revenue overview
+- Period selector
+- Revenue breakdown
+- Trend
+- Regional ranking
+- Mineral/category analysis where supported
+- Outstanding payment summary
+
+### Exit Criteria
+
+- Revenue screen matches approved design
+- Financial categories are traceable to requirements/API
+- No unofficial calculations are introduced
+
+---
+
+## Phase 6 — Reports and Compliance
+
+### Tasks
+
+- Report overview
+- Report categories
+- Due/submitted/overdue
+- Status distribution
+- Report list
+- Report details
+- Regional report status
+- Compliance summary
+
+### Exit Criteria
+
+- Officer can identify overdue reporting
+- Officer can drill down to relevant reports
+- Status handling is consistent
+
+---
+
+## Phase 7 — Alerts
+
+### Tasks
+
+- Notification center
+- Severity
+- Read/unread
+- Deep links
+- Licence expiry
+- Overdue reports
+- Payment alerts
+- Compliance alerts
+
+### Exit Criteria
+
+- Alerts are actionable
+- Deep links work
+- Read state works
+
+---
+
+## Phase 8 — Map and Analytics
+
+### Tasks
+
+- Ethiopia map
+- Regional view
+- Licence markers/clusters
+- Drill-down
+- Analytics dashboards
+
+### Exit Criteria
+
+- GIS behavior is approved
+- Performance remains acceptable
+- Map works on target devices
+
+---
+
+## Phase 9 — API Integration
+
+### Tasks
+
+- API client
+- Authentication API
+- Dashboard API
+- Licence API
+- Revenue API
+- Report API
+- Notification API
+- Error handling
+- Pagination
+- Filtering
+- Caching/server state
+
+### Rule
+
+Replace mock services with API services without rewriting the UI architecture.
+
+### Exit Criteria
+
+- Production-like backend data is displayed
+- Errors are handled
+- Authentication works
+- Permissions are enforced by backend
+
+---
+
+## Phase 10 — Security and Hardening
+
+### Tasks
+
+- Secure token storage
+- Session expiry
+- Logout
+- Permission handling
+- Sensitive logging review
+- Network security
+- Production environment configuration
+
+### Exit Criteria
+
+- No secrets committed
+- Authentication/session behavior is verified
+- Unauthorized access is blocked by backend
+
+---
+
+## Phase 11 — Testing and QA
+
+### Tasks
+
+- Unit tests
+- Component tests
+- Integration tests
+- Authentication tests
+- Navigation tests
+- Permission tests
+- API error tests
+- Device testing
+- Regression testing
+
+### Exit Criteria
+
+- Critical flows pass
+- No critical defects
+- TypeScript/lint/tests pass
+- Android/iOS smoke tests pass
+
+---
+
+## Phase 12 — Release
+
+### Tasks
+
+- App metadata
+- Icons
+- Splash screen
+- Environment configuration
+- Android build
+- iOS build
+- Signing
+- Release testing
+- Production monitoring
+
+### Exit Criteria
+
+- Release candidate approved
+- Production API configured
+- Store/release artifacts prepared
+
+---
+
+## OpenCode Task Rule
+
+Each phase should be divided into small implementation tasks.
+
+For each task:
+
+1. Plan
+2. Review plan
+3. Implement
+4. Test
+5. Review
+6. Commit
+
+Never ask the Build agent to implement multiple unrelated phases in one request.

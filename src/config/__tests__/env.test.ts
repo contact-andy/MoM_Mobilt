@@ -1,0 +1,63 @@
+import { env, hasRealApiBaseUrl, isDevelopment } from '../env';
+
+describe('env', () => {
+  it('exposes the expected configuration keys', () => {
+    expect(Object.keys(env).sort()).toEqual(['apiBaseUrl', 'appVersion', 'environment']);
+  });
+
+  it('defaults to the development environment when none is configured', () => {
+    expect(env.environment).toBe('development');
+    expect(isDevelopment).toBe(true);
+  });
+
+  it('never ships a real production host as the default API base URL', () => {
+    expect(env.apiBaseUrl).toBe('https://api.example.invalid');
+    expect(env.apiBaseUrl.endsWith('.invalid')).toBe(true);
+    expect(hasRealApiBaseUrl).toBe(false);
+  });
+
+  it('exposes a non-empty app version', () => {
+    expect(env.appVersion.length).toBeGreaterThan(0);
+  });
+
+  it('is frozen so configuration cannot be mutated at runtime', () => {
+    expect(Object.isFrozen(env)).toBe(true);
+  });
+});
+
+describe('env with configured variables', () => {
+  const originalEnv = process.env;
+
+  beforeEach(() => {
+    jest.resetModules();
+    process.env = { ...originalEnv };
+  });
+
+  afterAll(() => {
+    process.env = originalEnv;
+  });
+
+  it('reads the environment, API base URL and version from EXPO_PUBLIC_* variables', () => {
+    process.env.EXPO_PUBLIC_ENVIRONMENT = 'staging';
+    process.env.EXPO_PUBLIC_API_BASE_URL = 'https://staging.example.test';
+    process.env.EXPO_PUBLIC_APP_VERSION = '2.1.0';
+
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const configured = require('../env');
+
+    expect(configured.env.environment).toBe('staging');
+    expect(configured.env.apiBaseUrl).toBe('https://staging.example.test');
+    expect(configured.env.appVersion).toBe('2.1.0');
+    expect(configured.hasRealApiBaseUrl).toBe(true);
+    expect(configured.isDevelopment).toBe(false);
+  });
+
+  it('falls back to development for an unknown environment value', () => {
+    process.env.EXPO_PUBLIC_ENVIRONMENT = 'not-a-real-environment';
+
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const configured = require('../env');
+
+    expect(configured.env.environment).toBe('development');
+  });
+});

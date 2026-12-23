@@ -1,0 +1,98 @@
+# Mining Cadastre Executive Monitoring Mobile App
+
+React Native (Expo) mobile application for Ministry of Mines executives. It provides
+higher officers with a mobile view of mining-sector performance, licence status, revenue,
+reporting, compliance and alerts.
+
+It **complements** the Mining Cadastre web/back-office portal; it does not replace it.
+Public sign-up, applicant registration, application submission, routing, processing and
+approval remain web-only workflows and are out of scope here.
+
+> **Status:** Phase 0 (project foundation) complete. No product feature is implemented yet.
+
+## Current status
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 0 | Environment, tooling, architecture skeleton | ✅ Complete |
+| 1 | Design system (tokens, reusable components) | ⬜ Not started |
+| 2 | Application shell (login, tabs, drawer, more) | ⬜ Not started |
+| 3+ | Dashboard, licences, revenue, reports, alerts, map, analytics | ⬜ Not started |
+
+See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
+
+## Prerequisites
+
+- Node.js (verified with v26.15.1)
+- npm (verified with 11.21.3)
+- Expo Go on a physical device, or an iOS/Android simulator, for running the app
+
+## Getting started
+
+```bash
+npm install          # install dependencies
+npm start            # start the Expo dev server (press w / a / i to open a target)
+```
+
+Other useful commands:
+
+```bash
+npm run android      # start and open on an Android device/emulator
+npm run ios          # start and open on an iOS simulator
+npm run web          # start in the browser
+```
+
+## Quality checks
+
+```bash
+npm run typecheck    # tsc --noEmit (strict mode)
+npm run lint         # ESLint (flat config, eslint-config-expo)
+npm test             # Jest (jest-expo preset)
+npm run format       # Prettier (write)
+npm run format:check # Prettier (check only)
+```
+
+## Environment configuration
+
+Copy `.env.example` to `.env` and adjust the values for the target environment. Only
+`EXPO_PUBLIC_*` variables are exposed to the app bundle; `.env` is git-ignored and must
+never be committed. The default API base URL is a placeholder until the backend API
+contract is confirmed.
+
+## Project structure
+
+```text
+src/
+├── app/            # Expo Router routes and layouts only
+├── components/     # Reusable UI, navigation, charts and feature components
+├── constants/      # Shared constants (design tokens live in constants/theme)
+├── features/       # Feature-specific presentation and logic
+├── services/       # API, authentication and storage services
+├── stores/         # Small amount of global client state
+├── hooks/          # Reusable React hooks
+├── types/          # Shared TypeScript types
+├── mocks/          # Temporary development data (mock-first workflow)
+├── utils/          # Pure helpers
+└── config/         # Environment-aware configuration
+```
+
+Each directory contains a `README.md` describing its responsibility and the phase in
+which it will be populated. The full structure is specified in `docs/architecture.md`.
+
+## Documentation
+
+- `AGENTS.md` — project purpose, scope boundaries and development rules
+- `docs/product-requirements.md` — product scope and modules
+- `docs/ui-ux-guidelines.md` — visual identity, components and states
+- `docs/navigation.md` — navigation model and route structure
+- `docs/architecture.md` — layering, API boundary and conventions
+- `docs/development-plan.md` — phased roadmap
+- `docs/testing-strategy.md` — test levels and critical journeys
+- `docs/open-questions.md` — **unresolved product/design questions; read before Phase 3**
+- `plans/` — implementation plans
+
+## Known placeholder items
+
+- `assets/` contains the default Expo template icon and splash images. Ministry branding
+  assets replace them in the release phase.
+- The API base URL is a placeholder (`https://api.example.invalid`).
