@@ -1,6 +1,6 @@
 # Development Plan — Mining Cadastre Executive Monitoring Mobile App
 
-> **Status: Phase 0, Phase 1 and Phase 2 complete** (2026-12-23). Next phase: Phase 3 — Executive Dashboard.
+> **Status: Phase 0–3 complete** (2026-12-23). Next phase: Phase 4 — Licence Monitoring.
 
 ## Phase 0 — Environment and Repository
 
@@ -109,6 +109,11 @@ Implement navigation and authentication structure.
 ---
 
 ## Phase 3 — Executive Dashboard
+
+> **Status: ✅ Complete.** Implemented with consistent illustrative mock data and no new
+> dependencies. Q1 is resolved: "Application Status" is replaced by "Report Status"
+> (Due / Submitted / In Review / Approved / Overdue) and the trend uses Licences and
+> Reports instead of Applications. Period and scope selection update the local snapshot.
 
 ### Goals
 

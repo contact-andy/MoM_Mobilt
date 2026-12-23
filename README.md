@@ -18,7 +18,8 @@ approval remain web-only workflows and are out of scope here.
 | 0 | Environment, tooling, architecture skeleton | ✅ Complete |
 | 1 | Design system (tokens, reusable components) | ✅ Complete |
 | 2 | Application shell (tabs, drawer, more, placeholders) | ✅ Complete |
-| 3+ | Dashboard, licences, revenue, reports, alerts, map, analytics | ⬜ Not started |
+| 3 | Executive dashboard (illustrative mock data) | ✅ Complete |
+| 4+ | Licences, revenue, reports, alerts, map, analytics | ⬜ Not started |
 
 See `docs/development-plan.md` for the full roadmap and `plans/` for implementation plans.
 
@@ -42,6 +43,15 @@ npm run android      # start and open on an Android device/emulator
 npm run ios          # start and open on an iOS simulator
 npm run web          # start in the browser
 ```
+
+## Executive dashboard
+
+The Dashboard tab (`src/features/dashboard/`) renders KPIs, licence status, revenue
+breakdown, performance trend, report status, regional performance and recent alerts from a
+single illustrative mock fixture (`src/features/dashboard/mock.ts`). Period and scope
+selectors update the local snapshot; View all and alert actions navigate to the relevant
+placeholder modules. No real Ministry data or application-processing data is shown
+(Q1 resolved in `docs/open-questions.md`).
 
 ## Application shell
 

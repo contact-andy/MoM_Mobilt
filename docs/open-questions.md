@@ -11,6 +11,11 @@ listed in *Needed before*.
 
 ## Q1 — Dashboard "Application Status" is out of scope, but appears in the approved mockup
 
+**Status: ✅ Resolved (Phase 3, 2026-12-23).** Replaced with **Report Status** and a
+**Licences / Reports** trend, per the approved product decision below.
+`src/app/__tests__/dashboard.test.tsx` asserts the five report statuses appear and that no
+application-processing labels exist on the dashboard.
+
 **Artifacts:** `design/approved/Mining Ministry App Dashboard Mockup.png` (Dashboard screen),
 `docs/product-requirements.md` §4.1 and §8, `AGENTS.md` "Explicitly Out of Scope".
 
@@ -21,13 +26,11 @@ approval/rejection are explicitly excluded from the mobile app and belong to the
 `docs/product-requirements.md` §4.1 instead lists "Licence status summary" and "Reporting status"
 as dashboard content.
 
-**Recommended default:** Replace the "Application Status" card with a **"Report Status"**
-distribution (Due / Submitted / In Review / Approved / Overdue — the statuses defined in
-`docs/product-requirements.md` §4.4 and `docs/ui-ux-guidelines.md` §12) and change the trend
-chart legend from "Applications / Reports" to **"Licences / Reports"** (or
-"Revenue / Reports"). No application-processing data appears anywhere in the mobile app.
-
-**Needed before:** Phase 3 (Executive Dashboard). Not blocking for Phase 0–2.
+**Resolution:** The "Application Status" card is replaced by **"Report Status"** with Due,
+Submitted, In Review, Approved and Overdue counters. The trend chart uses **Licences** and
+**Reports** series (plus revenue values), with no "Applications" series or
+application-processing data anywhere in the mobile app. The dashboard remains focused on
+licences, revenue, reports, compliance and regional performance.
 
 ---
 
@@ -209,7 +212,7 @@ The following were raised as open questions during the Phase 1 design-system pla
 | **Q14** | Typeface (mockup renders a geometric sans; §4 specifies a system sans-serif) | **System font** (D2). `typography.fontFamily` is tokenised so a custom face can replace it without touching components. |
 | **Q15** | Icon set | **`@expo/vector-icons` (Ionicons)** (D3). `@expo/vector-icons@^15.0.2` is the SDK-aligned version. All icons go through the `Icon` wrapper. |
 | **Q16** | Status tone taxonomy | **Six tones** (D4): `success`, `warning`, `danger`, `info`, `neutral`, `gold`. Each exposes `base`, `soft`, `text` and `glyph` roles. Mapping of individual licence/report statuses to tones is a Phase 3–7 concern. |
-| **Q17** | Chart library | **Deferred to Phase 3** (D5 / Q3). Phase 1 ships chart containers only (`ChartCard`, `ChartLegend`, `ChartLegendItem`, `ChartOverlay`), which accept an arbitrary plot as children. Leading candidate is `react-native-svg` (SDK-aligned 15.16.0) with in-house wrappers. |
+| **Q17** | Chart library | **Still deferred.** Phase 3 renders the dashboard trend, status distributions, revenue breakdown and regional bars with in-house React Native views inside the Phase 1 chart containers. No chart library was installed; the choice can be revisited when a richer visualization is required. |
 | **Q18** | Interaction feedback | **Reduced opacity (0.6) on press**, no scale animation (D6). |
 | **Q19** | Dynamic text scaling | **Capped at 1.3×** by `AppText` via `maxFontSizeMultiplier` (D7). |
 | **Q20** | Dark mode | **Out of scope for v1; light only** (D8). Tokens are structured by role so a dark theme can be added later. |
